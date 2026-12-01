@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XG2010G 刷机教程与固件下载 | Gemtek XG2010G 万兆 10G PON 光猫免拆机一键刷 OpenWrt / iStoreOS</title>
+  <meta name="description" content="Gemtek XG2010G (Airoha AN7581 / EN7581) 10G PON 万兆光猫免拆机免 TTL 免按 Reset 一键刷 OpenWrt / iStoreOS 固件。支持 XG-PON/GPON 光猫认证、双 10G + 2.5G + 1G，PPE 硬件转发实测 9.0Gbps CPU 0%。">
+  <meta name="keywords" content="XG2010G,XG2010G刷机,XG2010G OpenWrt,XG2010G iStoreOS,Gemtek XG2010G,万兆光猫刷OpenWrt,10G PON光猫,XG-PON猫棒替代,AN7581 OpenWrt,EN7581固件,免拆机刷机">
+  <meta name="author" content="Orangeyoo (Wiro)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://orangeyoo.github.io/xg2010g/">
+  <link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/xg2010g/">
+  <link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/xg2010g/">
+  <link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/xg2010g/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiro OpenWrt / iStoreOS Firmware Hub">
+  <meta property="og:title" content="XG2010G 刷机教程与固件下载 | Gemtek XG2010G 万兆 10G PON 光猫免拆机一键刷 OpenWrt / iStoreOS">
+  <meta property="og:description" content="Gemtek XG2010G (Airoha AN7581 / EN7581) 10G PON 万兆光猫免拆机免 TTL 免按 Reset 一键刷 OpenWrt / iStoreOS 固件。支持 XG-PON/GPON 光猫认证、双 10G + 2.5G + 1G，PPE 硬件转发实测 9.0Gbps CPU 0%。">
+  <meta property="og:url" content="https://orangeyoo.github.io/xg2010g/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XG2010G 刷机教程与固件下载 | Gemtek XG2010G 万兆 10G PON 光猫免拆机一键刷 OpenWrt / iStoreOS">
+  <meta name="twitter:description" content="Gemtek XG2010G (Airoha AN7581 / EN7581) 10G PON 万兆光猫免拆机免 TTL 免按 Reset 一键刷 OpenWrt / iStoreOS 固件。支持 XG-PON/GPON 光猫认证、双 10G + 2.5G + 1G，PPE 硬件转发实测 9.0Gbps CPU 0%。">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wiro OpenWrt / iStoreOS Firmware & AutoFlash for Gemtek XG2010G 10G PON ONT",
+  "operatingSystem": "OpenWrt Mainline / Linux 6.18 + iStoreOS",
+  "applicationCategory": "NetworkingApplication",
+  "softwareVersion": "1.1",
+  "author": {
+    "@type": "Person",
+    "name": "Orangeyoo"
+  },
+  "downloadUrl": "https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON/releases/latest",
+  "url": "https://orangeyoo.github.io/xg2010g/",
+  "description": "Gemtek XG2010G 10G PON 万兆光猫（Airoha AN7581 / EN7581）免拆机免 TTL 免按 Reset 一键刷 OpenWrt / iStoreOS 固件，双 10G + 2.5G + 1G，PPE 硬件转发实测 9.0Gbps（CPU 0%）。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Gemtek XG2010G 万兆光猫免拆机零按键一键刷入 OpenWrt / iStoreOS",
+  "totalTime": "PT20M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "下载完整刷机包",
+      "text": "前往 GitHub Releases 下载 Wiro-AutoFlash-XG2010G 压缩包（已含固件与 SHA256 校验文件）并完整解压。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "连接 LAN4 并填写标签密码",
+      "text": "网线连接 XG2010G 的 LAN4 口（1G 口），管理员运行刷机程序，填入刷机密钥与机身底部标签 Admin Password，点击开始刷机。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "12 步全自动完成",
+      "text": "全程无需按 Reset，程序自动整片备份 512MB 原厂系统并刷入固件，完成后访问 http://192.168.1.1 登录配置 PON 或多拨。"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Gemtek XG2010G 光猫能刷 OpenWrt / iStoreOS 吗？需要拆机或按 Reset 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能。使用 Wiro 一键刷机工具完全不需要拆机、不需要焊接 TTL，甚至全程不用按一次 Reset 键。只需将网线连接 LAN4（1G 口），输入机身标签 Admin Password 和刷机密钥，12 步全自动在 15～20 分钟内完成刷机，并自动备份整片 512MB 原厂闪存。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "刷成 OpenWrt 后还能插光纤当万兆光猫用吗？可以替代 10G PON 猫棒吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "完全可以，且比高发热 SFP+ 猫棒稳定得多。固件内置完整的 PON 驱动与可视化配置页面，支持 XG-PON / GPON / 10G-EPON 模式、SN 与 Registration-ID 认证、实时光功率监控，其中 XG-PON 已在真实运营商 OLT 上完成注册与业务拨号实测。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "XG2010G 的双 10G 网口和 2.5G 口转发性能怎么样？插拔网线会死锁吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "基于主线 OpenWrt（Linux 6.18）默认开启 Airoha AN7581 PPE 硬件流表卸载，实测 10G 口 NAT 转发达 8.9～9.0 Gbps（上行峰值 9.3 Gbps），2.5G 口单线程跑满 2.04 Gbps，且路由器 4 核 CPU 全程占用 0%！同时专项修复了 RTL8261N 万兆 PHY 插拔与 1G/10G 变速死锁问题。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4 个电口能自定义 WAN / 光纤桥接 / 多宽带叠加吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。2 个 10G 口、1 个 2.5G 口和 1 个 1G 口均可自由设为 LAN、光纤透明桥接、WAN（PPPoE/DHCP/静态）、IPTV、mwan3 多线负载均衡、macvlan 单线多拨或 bonding 链路聚合。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <span>Wiro Firmware</span>
+        <span class="brand-badge">OpenWrt · iStoreOS</span>
+      </a>
+      
+        <nav class="nav-links" aria-label="主导航">
+          <a href="/" class="">首页</a>
+          <a href="/sbe1v1k/" class="">SBE1V1K (Wi-Fi 7)</a>
+          <a href="/xg2010g/" class="active">XG2010G (10G 光猫)</a>
+          <a href="/xr1710g/" class="">XR1710G (三频 Mesh)</a>
+          <a href="/compare/" class="">三机型选型横评</a>
+          <a href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">购买刷机密钥</a>
+          <a href="/en/xg2010g/" class="lang-switch" hreflang="en">English</a>
+        </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+<div class="breadcrumb"><a href="/">首页</a> / Gemtek XG2010G 10G PON 万兆光猫刷机与固件</div>
+<section class="hero">
+  <span class="eyebrow">Gemtek XG2010G · Airoha AN7581 (EN7581) · 10G PON + 2×10G + 2.5G + 1G</span>
+  <h1>XG2010G 刷机：免拆机免 TTL 一键刷 OpenWrt / iStoreOS（10G PON 万兆光猫一体机）</h1>
+  <p class="lead">告别高发热掉线的万兆猫棒与臃肿的运营商固件！把 <strong>Gemtek XG2010G</strong> 免拆壳、免串口、全程零按键刷入 <strong>主线 OpenWrt（Linux 6.18）+ iStoreOS</strong>：完整保留 XG-PON / GPON 光猫认证，同时解锁双 10G + 2.5G + 1G 全端口 PPE 硬件加速软路由生态。</p>
+  <div class="cta-row">
+    <a class="btn btn-green" href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">购买 XG2010G 刷机密钥</a>
+    <a class="btn btn-primary" href="https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON/releases/latest" target="_blank" rel="noopener">下载一键刷机工具 &amp; 固件</a>
+    <a class="btn btn-secondary" href="https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON" target="_blank" rel="noopener">查看 GitHub 源码仓库</a>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><span class="num">9.0 Gbps</span><span class="lbl">10G NAT 硬件转发实测（4 核 CPU 0%）</span></div>
+    <div class="kpi"><span class="num">2×10G + 2.5G</span><span class="lbl">豪华有线网口 + PON 光纤直入</span></div>
+    <div class="kpi"><span class="num">0 次按键</span><span class="lbl">12 步全自动免拆机刷机 + 512MB 整片备份</span></div>
+    <div class="kpi"><span class="num">真实 OLT 通过</span><span class="lbl">XG-PON 注册/认证/光功率可视化</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-title">12 步全自动免拆机刷机 + Web 恢复控制台</h2>
+  <img class="screenshot" src="https://raw.githubusercontent.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON/source-1.0/docs/images/autoflash-main.png" alt="Gemtek XG2010G 10G PON 光猫 Wiro 免拆机一键刷 OpenWrt 工具" width="760" loading="lazy">
+  <ol class="steps-ol">
+    <li><strong>下载解压</strong>：从 <a href="https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON/releases/latest" target="_blank" rel="noopener">Releases</a> 下载 <code>Wiro-AutoFlash-XG2010G-*.zip</code>（内置固件与校验文件）并完整解压。</li>
+    <li><strong>插 LAN4 口填密码</strong>：网线接设备 <strong>LAN4 口（1G 口）</strong>，保持电脑可联网，以管理员身份运行程序，输入 <a href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">刷机密钥</a> 与机身底部标签的 <code>Admin Password</code>，点击「开始刷机」。</li>
+    <li><strong>等它自动跑完</strong>：<strong>全程不用按 Reset</strong>！自动完成 512MB 原厂全盘救砖备份（<code>restore-fullflash.bin</code>）与固件刷写，完成后打开 <code>http://192.168.1.1</code>（<code>root / password</code>）。</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="sec-title">为什么 XG2010G 是“万兆猫棒 + 软路由”的终极替代品？</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>核心能力</th><th>技术实现与实测表现（2026-11-22 实测）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>万兆 PPE 0% CPU 转发</strong></td><td>10G 下行 <strong>8.9～9.0 Gbps</strong>、上行 <strong>7.4～9.3 Gbps</strong>；2.5G 单线程 <strong>2.04 Gbps</strong> 跑满线速；600GB 交替压测零掉速，CPU 全程 <strong>0%</strong></td></tr>
+        <tr><td><strong>RTL8261N 万兆口不死锁</strong></td><td>根治 10G 电口热插拔或 1G ↔ 10G 切换卡死问题：6/6 同速重连与变速切换全部自动恢复</td></tr>
+        <tr><td><strong>完整 PON 光猫管理</strong></td><td>LuCI 内置「网络 → PON」：支持 XG-PON / GPON / 10G-EPON，填 SN 与 Registration-ID 即可注册，实时查看收发光功率（真实 OLT 验证通过）</td></tr>
+        <tr><td><strong>全网口任意角色与多拨</strong></td><td>4 个电口均可设 LAN、光纤桥接、WAN、IPTV；一页搞定 mwan3 多宽带叠加、macvlan 单线多拨与 bonding 链路聚合</td></tr>
+        <tr><td><strong>U-Boot Web 恢复台</strong></td><td>折腾坏配置无需拆机，按住 Reset 开机进 <code>http://192.168.255.1</code> 即可网页重刷固件、更新 U-Boot 或导出备份</td></tr>
+        <tr><td><strong>iStoreOS 与丰富插件</strong></td><td>预装 iStore 商店、Argon 主题、OpenClash、PassWall、Nikki（mihomo）、Docker、AdGuardHome、DDNS、DiskMan</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-title">XG2010G 刷机与光猫设置常见问题</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>Gemtek XG2010G 光猫能刷 OpenWrt / iStoreOS 吗？需要拆机或按 Reset 吗？</h3><p>能。使用 Wiro 一键刷机工具完全不需要拆机、不需要焊接 TTL，甚至全程不用按一次 Reset 键。只需将网线连接 LAN4（1G 口），输入机身标签 Admin Password 和刷机密钥，12 步全自动在 15～20 分钟内完成刷机，并自动备份整片 512MB 原厂闪存。</p></div><div class="faq-item"><h3>刷成 OpenWrt 后还能插光纤当万兆光猫用吗？可以替代 10G PON 猫棒吗？</h3><p>完全可以，且比高发热 SFP+ 猫棒稳定得多。固件内置完整的 PON 驱动与可视化配置页面，支持 XG-PON / GPON / 10G-EPON 模式、SN 与 Registration-ID 认证、实时光功率监控，其中 XG-PON 已在真实运营商 OLT 上完成注册与业务拨号实测。</p></div><div class="faq-item"><h3>XG2010G 的双 10G 网口和 2.5G 口转发性能怎么样？插拔网线会死锁吗？</h3><p>基于主线 OpenWrt（Linux 6.18）默认开启 Airoha AN7581 PPE 硬件流表卸载，实测 10G 口 NAT 转发达 8.9～9.0 Gbps（上行峰值 9.3 Gbps），2.5G 口单线程跑满 2.04 Gbps，且路由器 4 核 CPU 全程占用 0%！同时专项修复了 RTL8261N 万兆 PHY 插拔与 1G/10G 变速死锁问题。</p></div><div class="faq-item"><h3>4 个电口能自定义 WAN / 光纤桥接 / 多宽带叠加吗？</h3><p>可以。2 个 10G 口、1 个 2.5G 口和 1 个 1G 口均可自由设为 LAN、光纤透明桥接、WAN（PPPoE/DHCP/静态）、IPTV、mwan3 多线负载均衡、macvlan 单线多拨或 bonding 链路聚合。</p></div>
+  </div>
+  <p style="margin-top:20px;"><strong>无线组网绝佳拍档</strong>：用 XG2010G 做入户万兆光猫主路由，下游搭配 <a href="/sbe1v1k/">Spectrum SBE1V1K（Wi-Fi 7 免拆机刷机）</a> 或 <a href="/xr1710g/">Gemtek XR1710G（三频 Wi-Fi 7）</a> 做万兆有线回程 AP，轻松组建全屋满血万兆 Wi-Fi 7 网络！详见 <a href="/compare/">三机型组网与选型指南</a>。</p>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    
+        <div class="container">
+          <p><strong>Wiro 固件生态 · Orangeyoo</strong> — 专注高通 IPQ9574 与达发 Airoha AN7581 万兆路由器 / 10G PON 光猫 OpenWrt · iStoreOS 深度移植与免拆机一键刷机方案。</p>
+          <p>作者：<strong>Orangeyoo</strong> · 联系 QQ：<code>50848</code> · 交流/会员群：<code>1061612207</code> · <a href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">刷机密钥商城</a> · <a href="https://github.com/orangeyoo" target="_blank" rel="noopener">GitHub @orangeyoo</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
+          <p>免责声明：本站所有固件均为非官方第三方开源/社区移植项目（固件与 U-Boot 遵循 GPL 开源协议），与 Spectrum、Charter、Askey、Gemtek、Qualcomm、Airoha、MediaTek 等品牌厂商无关。刷机存在风险，请严格按图文教程操作并备份原厂救砖包。</p>
+        </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://orangeyoo.github.io/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/en/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/sbe1v1k/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/sbe1v1k/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/sbe1v1k/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/sbe1v1k/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/en/sbe1v1k/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/sbe1v1k/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/sbe1v1k/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/sbe1v1k/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/xg2010g/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/xg2010g/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/xg2010g/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/xg2010g/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/en/xg2010g/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/xg2010g/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/xg2010g/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/xg2010g/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/xr1710g/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/xr1710g/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/xr1710g/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/xr1710g/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/en/xr1710g/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/xr1710g/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/xr1710g/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/xr1710g/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/compare/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/compare/"/>
+  </url>
+  <url>
+    <loc>https://orangeyoo.github.io/en/compare/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/compare/"/>
+  </url>
+</urlset>

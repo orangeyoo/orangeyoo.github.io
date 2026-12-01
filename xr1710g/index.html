@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemtek XR1710G 刷机教程与 OpenWrt / iStoreOS Wi-Fi 7 固件下载 | AN7581 + MT7996 双万兆</title>
+  <meta name="description" content="Gemtek XR1710G 三频 Wi-Fi 7 双 10G 路由器 OpenWrt 24.10 / iStoreOS 固件（Airoha AN7581 + MediaTek MT7996）。支持 6GHz 802.11s 专线 Mesh、Docker、iStore 与 PPE 万兆硬件转发（v2.1 实测最高 9.835Gbps）。">
+  <meta name="keywords" content="XR1710G,XR1710G刷机,XR1710G OpenWrt,XR1710G iStoreOS,Gemtek XR1710G固件,AN7581 MT7996,Wi-Fi 7 Mesh OpenWrt,万兆路由器固件">
+  <meta name="author" content="Orangeyoo (Wiro)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://orangeyoo.github.io/xr1710g/">
+  <link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/xr1710g/">
+  <link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/xr1710g/">
+  <link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/xr1710g/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiro OpenWrt / iStoreOS Firmware Hub">
+  <meta property="og:title" content="Gemtek XR1710G 刷机教程与 OpenWrt / iStoreOS Wi-Fi 7 固件下载 | AN7581 + MT7996 双万兆">
+  <meta property="og:description" content="Gemtek XR1710G 三频 Wi-Fi 7 双 10G 路由器 OpenWrt 24.10 / iStoreOS 固件（Airoha AN7581 + MediaTek MT7996）。支持 6GHz 802.11s 专线 Mesh、Docker、iStore 与 PPE 万兆硬件转发（v2.1 实测最高 9.835Gbps）。">
+  <meta property="og:url" content="https://orangeyoo.github.io/xr1710g/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gemtek XR1710G 刷机教程与 OpenWrt / iStoreOS Wi-Fi 7 固件下载 | AN7581 + MT7996 双万兆">
+  <meta name="twitter:description" content="Gemtek XR1710G 三频 Wi-Fi 7 双 10G 路由器 OpenWrt 24.10 / iStoreOS 固件（Airoha AN7581 + MediaTek MT7996）。支持 6GHz 802.11s 专线 Mesh、Docker、iStore 与 PPE 万兆硬件转发（v2.1 实测最高 9.835Gbps）。">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Gemtek XR1710G OpenWrt / iStoreOS Wi-Fi 7 Firmware",
+  "operatingSystem": "OpenWrt 24.10 / Linux 6.18.53 + iStoreOS",
+  "applicationCategory": "NetworkingApplication",
+  "softwareVersion": "2.02 / 2.1",
+  "author": {
+    "@type": "Person",
+    "name": "Orangeyoo"
+  },
+  "downloadUrl": "https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02",
+  "url": "https://orangeyoo.github.io/xr1710g/",
+  "description": "Gemtek XR1710G（Airoha AN7581 + MediaTek MT7996）三频 Wi-Fi 7 双万兆路由器 OpenWrt / iStoreOS 固件，支持 6GHz 802.11s 专线 Mesh、Docker、iStore 与 PPE 万兆硬件卸载。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Gemtek XR1710G 固件目前有哪些版本？如何获取？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "公开免费版本为 v2.02（含完整 GPL 源码树 source-2.0、系统固件 ITB、可选 Wiro U-Boot v2.1 与中英图文刷机 PDF），可直接在 GitHub Releases 免费下载。v2.1 起转为收费维护群模式（暂定 50 元/位，联系作者 QQ 50848），重点突破双 10G 万兆转发（实测最高 9.835Gbps）与 10G 网口插拔恢复。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如果我还没有买机器，或者不想拆机焊 TTL，选 XR1710G 还是 SBE1V1K / XG2010G？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "如果你手头还没有 XR1710G 且不想拆机接 TTL，强烈推荐直接选择支持 Wiro 免拆机一键刷机的 Spectrum SBE1V1K（高通 IPQ9574 三频 Wi-Fi 7 路由器）或 Gemtek XG2010G（AN7581 万兆 10G PON 光猫一体机），一根网线即可全自动刷好。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "两台 XR1710G 怎么配置 6GHz 专线无线 Mesh 回程？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "主路由保持 192.168.50.1，第二台节点通过内置命令 `xr1710g-role node 192.168.50.2/24 192.168.50.1` 一键切换为纯无线桥接节点，然后在两台后台的 6GHz 网卡上启用 802.11s Mesh 接口（保持相同信道 37/EHT160、Mesh ID 与 WPA3-SAE 密钥，关闭回程接口 MLO），即可实现全屋 2.4G/5G 自动漫游。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <span>Wiro Firmware</span>
+        <span class="brand-badge">OpenWrt · iStoreOS</span>
+      </a>
+      
+        <nav class="nav-links" aria-label="主导航">
+          <a href="/" class="">首页</a>
+          <a href="/sbe1v1k/" class="">SBE1V1K (Wi-Fi 7)</a>
+          <a href="/xg2010g/" class="">XG2010G (10G 光猫)</a>
+          <a href="/xr1710g/" class="active">XR1710G (三频 Mesh)</a>
+          <a href="/compare/" class="">三机型选型横评</a>
+          <a href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">购买刷机密钥</a>
+          <a href="/en/xr1710g/" class="lang-switch" hreflang="en">English</a>
+        </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+<div class="breadcrumb"><a href="/">首页</a> / Gemtek XR1710G 三频 Wi-Fi 7 固件</div>
+<section class="hero">
+  <span class="eyebrow">Gemtek XR1710G · Airoha AN7581 + MediaTek MT7996 · 双 10GbE + 三频 Wi-Fi 7</span>
+  <h1>Gemtek XR1710G OpenWrt / iStoreOS 固件：三频 Wi-Fi 7 · 6GHz Mesh · 万兆 PPE 加速</h1>
+  <p class="lead">面向 <strong>Gemtek XR1710G</strong> 的深度适配 OpenWrt 24.10 / iStoreOS 固件（Linux 6.18.53）：集成 MT7996 三频 Wi-Fi 7、两台 6GHz 802.11s 专线回程、SOE/PPE 万兆硬件流卸载、Full Cone NAT、iStore 商店、Docker 与 OpenClash / PassWall。</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02" target="_blank" rel="noopener">免费下载 v2.02 社区版固件</a>
+    <a class="btn btn-secondary" href="https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.1" target="_blank" rel="noopener">查看 v2.1 万兆升级与维护群公告</a>
+    <a class="btn btn-secondary" href="https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community" target="_blank" rel="noopener">GitHub 仓库（★ 热门开源）</a>
+  </div>
+
+  <div class="tldr-box">
+    <h2>不想拆机接 TTL？看看 Wiro 家族新款免拆机兄弟机型</h2>
+    <ul>
+      <li><strong>想要免拆机免 TTL 直刷 Wi-Fi 7 万兆路由？</strong> → <a href="/sbe1v1k/"><strong>Spectrum SBE1V1K（Askey RTQ7300T）</strong></a>：高通 IPQ9574 + 3×QCN9224，一根网线按两次 Reset 10 分钟自动刷完！</li>
+      <li><strong>想要同款 AN7581 芯片的光纤入户 10G PON 万兆光猫路由一体机？</strong> → <a href="/xg2010g/"><strong>Gemtek XG2010G 万兆光猫</strong></a>：全程零按键免拆机自动刷入 iStoreOS，10G 转发 9.0Gbps（CPU 0%）！</li>
+    </ul>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><span class="num">9.835 Gbps</span><span class="lbl">v2.1 双 10G 多流 TCP 最佳实测（CPU ~1%）</span></div>
+    <div class="kpi"><span class="num">577.6 MB/s</span><span class="lbl">v2.1 单连接 8GiB 文件传输实测</span></div>
+    <div class="kpi"><span class="num">6GHz 专线</span><span class="lbl">802.11s 无线回程 + 802.11k/v/r 漫游</span></div>
+    <div class="kpi"><span class="num">Linux 6.18.53</span><span class="lbl">UBI 2.0 + Wiro HTTP U-Boot 恢复台</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-title">版本说明：v2.02 免费社区版 vs v2.1 维护群版</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>版本</th><th>核心特性与实测进展</th><th>获取方式</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>v2.02 社区公开版</strong></td>
+          <td>Linux 6.18.53 + OpenWrt 24.10 线；iStore / QuickStart 默认中文；PassWall (nftables) + OpenClash + Nikki + Docker；根治 miniupnpd fw4 挂载；附可选 Wiro U-Boot v2.1 与完整图文刷机 PDF。</td>
+          <td><a href="https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02" target="_blank" rel="noopener">GitHub Releases 免费下载</a>（含完整 GPL 源码 <code>source-2.0</code>）</td>
+        </tr>
+        <tr>
+          <td><strong>v2.1+ 持续维护版</strong></td>
+          <td>修复 PPE 硬件加速路径帧长预算遗漏，实机双 10G 测得 <strong>LAN→WAN 9.835 Gbps（CPU 1.04%）/ WAN→LAN 9.620 Gbps（CPU 1.25%）</strong>，单连接 8GiB 文件传输 <strong>577.6 MB/s</strong>；专项推进 10G 网口插拔自动恢复。</td>
+          <td>收费维护群模式（暂定 50 元/位，联系作者 <strong>QQ：50848</strong>，详见 <a href="https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.1" target="_blank" rel="noopener">v2.1 公告页</a>）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-title">XR1710G 常见问题</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>Gemtek XR1710G 固件目前有哪些版本？如何获取？</h3><p>公开免费版本为 v2.02（含完整 GPL 源码树 source-2.0、系统固件 ITB、可选 Wiro U-Boot v2.1 与中英图文刷机 PDF），可直接在 GitHub Releases 免费下载。v2.1 起转为收费维护群模式（暂定 50 元/位，联系作者 QQ 50848），重点突破双 10G 万兆转发（实测最高 9.835Gbps）与 10G 网口插拔恢复。</p></div><div class="faq-item"><h3>如果我还没有买机器，或者不想拆机焊 TTL，选 XR1710G 还是 SBE1V1K / XG2010G？</h3><p>如果你手头还没有 XR1710G 且不想拆机接 TTL，强烈推荐直接选择支持 Wiro 免拆机一键刷机的 Spectrum SBE1V1K（高通 IPQ9574 三频 Wi-Fi 7 路由器）或 Gemtek XG2010G（AN7581 万兆 10G PON 光猫一体机），一根网线即可全自动刷好。</p></div><div class="faq-item"><h3>两台 XR1710G 怎么配置 6GHz 专线无线 Mesh 回程？</h3><p>主路由保持 192.168.50.1，第二台节点通过内置命令 `xr1710g-role node 192.168.50.2/24 192.168.50.1` 一键切换为纯无线桥接节点，然后在两台后台的 6GHz 网卡上启用 802.11s Mesh 接口（保持相同信道 37/EHT160、Mesh ID 与 WPA3-SAE 密钥，关闭回程接口 MLO），即可实现全屋 2.4G/5G 自动漫游。</p></div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    
+        <div class="container">
+          <p><strong>Wiro 固件生态 · Orangeyoo</strong> — 专注高通 IPQ9574 与达发 Airoha AN7581 万兆路由器 / 10G PON 光猫 OpenWrt · iStoreOS 深度移植与免拆机一键刷机方案。</p>
+          <p>作者：<strong>Orangeyoo</strong> · 联系 QQ：<code>50848</code> · 交流/会员群：<code>1061612207</code> · <a href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">刷机密钥商城</a> · <a href="https://github.com/orangeyoo" target="_blank" rel="noopener">GitHub @orangeyoo</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
+          <p>免责声明：本站所有固件均为非官方第三方开源/社区移植项目（固件与 U-Boot 遵循 GPL 开源协议），与 Spectrum、Charter、Askey、Gemtek、Qualcomm、Airoha、MediaTek 等品牌厂商无关。刷机存在风险，请严格按图文教程操作并备份原厂救砖包。</p>
+        </div>
+  </footer>
+</body>
+</html>

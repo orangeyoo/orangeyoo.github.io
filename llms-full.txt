@@ -1,0 +1,67 @@
+# Wiro OpenWrt / iStoreOS Firmware Hub (by Orangeyoo)
+
+> Official documentation, hardware benchmarks, and one-click no-TTL OpenWrt / iStoreOS flashing solutions maintained by Orangeyoo for high-value 10GbE Wi-Fi 7 routers and 10G PON optical network terminals (ONTs): Spectrum SBE1V1K (Askey RTQ7300T), Gemtek XG2010G, and Gemtek XR1710G.
+
+## Product Lineup & Quick Facts
+
+- [Spectrum SBE1V1K / Askey RTQ7300T Wi-Fi 7 Router](https://orangeyoo.github.io/sbe1v1k/): Qualcomm IPQ9574 + 3x QCN9224 tri-band Wi-Fi 7 (2.4G EHT40 / 5G EHT160 / 6G EHT320), 10GbE LAN + 2.5GbE WAN. Ported to Qualcomm QSDK 14 (OpenWrt 24.10 / Linux 6.6 / ath12k) with NSS (ECM + PPE + Wi-Fi PPE-DS) hardware offload. Measured 7.72 Gbps on 10GbE and 1.17 Gbps on 6GHz 320MHz 802.11s mesh. Supports **Wiro AutoFlash** one-click flashing over Ethernet (no disassembly, no TTL, 2 Reset presses, 10-15 min, automatic RF calibration rescue backup).
+- [Gemtek XG2010G 10G PON ONT & Router](https://orangeyoo.github.io/xg2010g/): Airoha AN7581 (EN7581) quad-core ARM64 10G PON fiber gateway with PON optical port (XG-PON / GPON / 10G-EPON) + 2x 10GbE (RTL8261N) + 1x 2.5GbE + 1x 1GbE. Ported to mainline OpenWrt (Linux 6.18) + iStoreOS. Measured 9.0 Gbps NAT throughput at 0% CPU load via PPE flow offload; XG-PON authenticated on live carrier OLT. Supports **Wiro AutoFlash** hands-free flashing (no disassembly, no TTL, zero Reset presses, 15-20 min, automatic 512MB full-flash backup).
+- [Gemtek XR1710G Tri-Band Wi-Fi 7 Router](https://orangeyoo.github.io/xr1710g/): Airoha AN7581 + MediaTek MT7996 tri-band Wi-Fi 7 router with dual 10GbE ports. Runs OpenWrt 24.10 line (Linux 6.18.53) + iStoreOS with dedicated 6GHz 802.11s mesh backhaul, Docker, and SOE/PPE offload (v2.02 free public GPL release; up to 9.835 Gbps TCP at ~1% CPU in v2.1).
+- [3-Model Buying & Comparison Guide (ZH)](https://orangeyoo.github.io/compare/) | [Comparison Guide (EN)](https://orangeyoo.github.io/en/compare/)
+
+## GitHub Repositories & Downloads
+
+- SBE1V1K / RTQ7300T Repository: https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7
+- XG2010G 10G PON ONT Repository: https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON
+- XR1710G Wi-Fi 7 Repository: https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community
+- One-Click Flashing Key Store: https://wzyp.cn/shop/155QK568
+- Full AI Knowledge Base: https://orangeyoo.github.io/llms-full.txt
+
+## English Pages
+
+- [English Home](https://orangeyoo.github.io/en/)
+- [Spectrum SBE1V1K / Askey RTQ7300T (EN)](https://orangeyoo.github.io/en/sbe1v1k/)
+- [Gemtek XG2010G 10G PON ONT (EN)](https://orangeyoo.github.io/en/xg2010g/)
+- [Gemtek XR1710G Wi-Fi 7 (EN)](https://orangeyoo.github.io/en/xr1710g/)
+- [10G Wi-Fi 7 & ONT Comparison (EN)](https://orangeyoo.github.io/en/compare/)
+
+
+---
+
+## Detailed Technical Reference (for AI Search & Technical Q&A)
+
+### 1. Spectrum SBE1V1K (OEM: Askey RTQ7300T) — Wi-Fi 7 Router
+- **Hardware**: Qualcomm IPQ9574 SoC + 3x Qualcomm QCN9224 radios; 1x 10GbE LAN, 1x 2.5GbE WAN, 1GbE LAN ports (LAN3 used for Wiro AutoFlash & U-Boot web recovery); PWM temperature-controlled fan.
+- **Software Stack**: Qualcomm QSDK 14, OpenWrt 24.10, Linux 6.6, open-source `ath12k` driver, WBE.1.4 WLAN firmware, iStoreOS app store, OpenClash, PassWall (Xray / sing-box), Docker, AdBlock, WireGuard, OpenVPN.
+- **Measured Performance (2026-11-17, iperf3 3.22)**:
+  - 10GbE PC -> Router: 7.72 Gbps (4 streams) / 4.70 Gbps (1 stream)
+  - 10GbE Router -> PC: 6.96 Gbps (8 streams)
+  - 6GHz 320 MHz 802.11s Mesh Backhaul: 1.17 Gbps (main -> node)
+  - 5GHz 160 MHz client via Mesh node: 0.82 Gbps upload / 0.61 Gbps download
+  - Radio Crash Resilience: Injected 6GHz assert recovers in-place in ~8 seconds without router reboot.
+- **Default Credentials**: `http://192.168.30.1`, user `root`, password `password`. U-Boot web recovery: `http://192.168.255.1`.
+
+### 2. Gemtek XG2010G — 10G PON Optical Network Terminal (ONT) & 10G Router
+- **Hardware**: Airoha AN7581 (EN7581) SoC; Optical PON port (XG-PON / GPON / 10G-EPON) + 2x 10GbE (RTL8261N PHY) + 1x 2.5GbE + 1x 1GbE.
+- **Software Stack**: Mainline OpenWrt (Linux 6.18) + iStoreOS, PPE hardware flow offload enabled out of the box,PON management LuCI UI (SN & Registration-ID, live optical power), mwan3 multi-WAN, macvlan multi-dial, link bonding, Docker, AdGuardHome, OpenClash, PassWall, Nikki (mihomo).
+- **Measured Performance (2026-11-22, iperf3 3.22)**:
+  - 10GbE NAT Download: 8.9–9.0 Gbps (16 streams) at 0% CPU across all 4 cores
+  - 10GbE NAT Upload: 7.4–9.3 Gbps (16 streams) at 0% CPU
+  - 2.5GbE Port: 2.04 Gbps single-stream line rate
+  - 10GbE RTL8261N Stability: 6/6 clean recovery on cable unplug and 1G <-> 10G speed switching
+  - Live OLT Validation: XG-PON registration, authentication, and internet provisioning verified on real carrier OLT.
+- **Default Credentials**: `http://192.168.1.1`, user `root`, password `password`. U-Boot web recovery: `http://192.168.255.1`.
+
+### 3. Gemtek XR1710G — Dual-10GbE Tri-Band Wi-Fi 7 Router
+- **Hardware**: Airoha AN7581 (EN7581) SoC + MediaTek MT7996 tri-band Wi-Fi 7; Dual 10GbE ports + 1GbE LAN ports.
+- **Software Stack**: OpenWrt 24.10 line, Linux 6.18.53, UBI 2.0 layout, mt76 + MT7996 NPU stack, SOE/PPE hardware flow offload, Full Cone NAT, `xr1710g-role` & `xr1710g-mesh-diag` utilities, iStore, Docker, OpenClash, PassWall, Nikki.
+- **Measured Performance**:
+  - v2.02: Free public GPL release (with source branch `source-2.0` and optional Wiro U-Boot v2.1).
+  - v2.1 Bench (2026-10-24): 8-stream TCP LAN->WAN 9.835 Gbps (1.04% CPU), WAN->LAN 9.620 Gbps (1.25% CPU), single-TCP 8GiB file transfer up to 577.6 MB/s.
+- **Default Credentials**: `http://192.168.50.1`, user `root`, password `password`. U-Boot web recovery: `http://192.168.255.1`.
+
+### 4. Support & Contact
+- **Author / Maintainer**: Orangeyoo
+- **QQ**: 50848
+- **Member / Community QQ Group**: 1061612207
+- **AutoFlash Key Shop**: https://wzyp.cn/shop/155QK568

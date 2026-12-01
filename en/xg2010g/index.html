@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemtek XG2010G 10G PON ONT OpenWrt / iStoreOS Firmware — One-Click No-TTL Flashing</title>
+  <meta name="description" content="Flash mainline OpenWrt (Linux 6.18) + iStoreOS onto the Gemtek XG2010G 10G PON ONT (Airoha AN7581 / EN7581) in one click without disassembly or TTL. 9.0 Gbps PPE NAT offload at 0% CPU, live-OLT XG-PON.">
+  <meta name="keywords" content="Gemtek XG2010G OpenWrt,XG2010G firmware,10G PON ONT OpenWrt,XG-PON ONT custom firmware,Airoha AN7581 OpenWrt,EN7581 iStoreOS,SFP+ ONTstick alternative,no-TTL ONT flash">
+  <meta name="author" content="Orangeyoo (Wiro)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://orangeyoo.github.io/en/xg2010g/">
+  <link rel="alternate" hreflang="zh-CN" href="https://orangeyoo.github.io/xg2010g/">
+  <link rel="alternate" hreflang="en" href="https://orangeyoo.github.io/en/xg2010g/">
+  <link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/xg2010g/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiro OpenWrt / iStoreOS Firmware Hub">
+  <meta property="og:title" content="Gemtek XG2010G 10G PON ONT OpenWrt / iStoreOS Firmware — One-Click No-TTL Flashing">
+  <meta property="og:description" content="Flash mainline OpenWrt (Linux 6.18) + iStoreOS onto the Gemtek XG2010G 10G PON ONT (Airoha AN7581 / EN7581) in one click without disassembly or TTL. 9.0 Gbps PPE NAT offload at 0% CPU, live-OLT XG-PON.">
+  <meta property="og:url" content="https://orangeyoo.github.io/en/xg2010g/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gemtek XG2010G 10G PON ONT OpenWrt / iStoreOS Firmware — One-Click No-TTL Flashing">
+  <meta name="twitter:description" content="Flash mainline OpenWrt (Linux 6.18) + iStoreOS onto the Gemtek XG2010G 10G PON ONT (Airoha AN7581 / EN7581) in one click without disassembly or TTL. 9.0 Gbps PPE NAT offload at 0% CPU, live-OLT XG-PON.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wiro OpenWrt / iStoreOS Firmware for Gemtek XG2010G 10G PON ONT",
+  "operatingSystem": "Mainline OpenWrt / Linux 6.18 + iStoreOS",
+  "applicationCategory": "NetworkingApplication",
+  "softwareVersion": "1.1",
+  "author": {
+    "@type": "Person",
+    "name": "Orangeyoo"
+  },
+  "downloadUrl": "https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON/releases/latest",
+  "url": "https://orangeyoo.github.io/en/xg2010g/",
+  "description": "One-click no-disassembly, no-TTL, zero-Reset OpenWrt / iStoreOS firmware for the Gemtek XG2010G 10G PON ONT (Airoha AN7581 / EN7581, 2x10GbE + 2.5GbE + 1GbE, 9.0 Gbps PPE offload at 0% CPU)."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can the Gemtek XG2010G 10G PON ONT run OpenWrt without opening the case or pressing Reset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Wiro AutoFlash flashes mainline OpenWrt (Linux 6.18) + iStoreOS onto a stock Gemtek XG2010G over LAN4 (1GbE) in 12 automated steps (15–20 minutes) — no disassembly, no UART/TTL serial cable, and zero Reset presses. It also saves a full 512 MB flash backup automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does PON fiber authentication still work after flashing OpenWrt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The firmware includes the PON driver stack and a clean LuCI configuration page supporting XG-PON, GPON, and 10G-EPON modes, SN and Registration-ID authentication, and live optical TX/RX power readings. XG-PON registration and provisioning are validated on a live carrier OLT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 10GbE NAT performance and CPU usage on XG2010G?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Airoha AN7581 PPE hardware flow offload enabled by default, NAT forwarding reaches 8.9–9.0 Gbps downstream and up to 9.3 Gbps upstream on 10GbE (plus 2.04 Gbps line rate on 2.5GbE) with 0% CPU load across all 4 cores. RTL8261N 10GbE unplug and speed-switch lockups are also fixed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can any Ethernet port be used as WAN, fiber bridge, or multi-WAN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every port (2×10GbE + 1×2.5GbE + 1×1GbE) can be assigned to LAN, transparent fiber bridge, WAN (PPPoE/DHCP/static), IPTV, mwan3 multi-WAN load balancing, macvlan multi-dial, or link bonding."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/en/">
+        <span>Wiro Firmware</span>
+        <span class="brand-badge">OpenWrt · iStoreOS</span>
+      </a>
+      
+        <nav class="nav-links" aria-label="Main Navigation">
+          <a href="/en/" class="">Home</a>
+          <a href="/en/sbe1v1k/" class="">SBE1V1K (Wi-Fi 7)</a>
+          <a href="/en/xg2010g/" class="active">XG2010G (10G PON)</a>
+          <a href="/en/xr1710g/" class="">XR1710G (Tri-Band)</a>
+          <a href="/en/compare/" class="">Comparison Guide</a>
+          <a href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">Get Flashing Key</a>
+          <a href="/xg2010g/" class="lang-switch" hreflang="zh-CN">简体中文</a>
+        </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+<div class="breadcrumb"><a href="/en/">Home</a> / Gemtek XG2010G 10G PON ONT OpenWrt Firmware</div>
+<section class="hero">
+  <span class="eyebrow">Gemtek XG2010G · Airoha AN7581 (EN7581) · XG-PON/GPON + 2×10GbE + 2.5GbE + 1GbE</span>
+  <h1>Gemtek XG2010G OpenWrt / iStoreOS Firmware — One-Click No-TTL Flashing for 10G PON ONT</h1>
+  <p class="lead">Replace carrier-locked ONT firmware and hot SFP+ PON sticks with one cool, hardware-accelerated box. Flash <strong>mainline OpenWrt (Linux 6.18) + iStoreOS</strong> onto the <strong>Gemtek XG2010G</strong> in 15–20 minutes — no case opening, no TTL serial wires, zero Reset presses, and automatic 512 MB full-flash rescue backup.</p>
+  <div class="cta-row">
+    <a class="btn btn-green" href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">Buy Flashing Key</a>
+    <a class="btn btn-primary" href="https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON/releases/latest" target="_blank" rel="noopener">Download Wiro AutoFlash &amp; Firmware</a>
+    <a class="btn btn-secondary" href="https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON" target="_blank" rel="noopener">GitHub Repository &amp; GPL Source</a>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><span class="num">9.0 Gbps</span><span class="lbl">Measured 10GbE NAT at 0% CPU (PPE)</span></div>
+    <div class="kpi"><span class="num">2×10G + 2.5G</span><span class="lbl">Flexible Ethernet + PON Optical WAN</span></div>
+    <div class="kpi"><span class="num">Zero Reset</span><span class="lbl">12-Step Hands-Free Flash + 512MB Backup</span></div>
+    <div class="kpi"><span class="num">Live-OLT Tested</span><span class="lbl">XG-PON Auth &amp; Optical Power UI</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-title">12 Automatic Steps — Zero Disassembly, Zero Reset Presses</h2>
+  <img class="screenshot" src="https://raw.githubusercontent.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON/source-1.0/docs/images/autoflash-main.png" alt="Gemtek XG2010G 10G PON ONT Wiro One-Click OpenWrt AutoFlash Tool" width="760" loading="lazy">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Capability</th><th>Verified Specification &amp; Benchmark (iperf3 3.22)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>10GbE PPE Hardware NAT</strong></td><td><strong>8.9–9.0 Gbps</strong> down / <strong>7.4–9.3 Gbps</strong> up (16 streams) with all 4 CPU cores at <strong>0%</strong>; 600 GB sustained stress test with zero drops</td></tr>
+        <tr><td><strong>RTL8261N Relink Fix</strong></td><td>Eliminates 10GbE port lockups after cable unplug or 1G ↔ 10G speed renegotiation (6/6 clean recovery)</td></tr>
+        <tr><td><strong>Full ONT Stack</strong></td><td>XG-PON / GPON / 10G-EPON modes, SN &amp; Registration-ID auth, live optical telemetry (XG-PON verified on live OLT)</td></tr>
+        <tr><td><strong>Port Roles &amp; Multi-WAN</strong></td><td>Any port as LAN, fiber bridge, WAN, IPTV, mwan3 multi-WAN, macvlan multi-dial, or link bonding</td></tr>
+        <tr><td><strong>U-Boot Web Recovery</strong></td><td>Hold Reset on boot → <code>http://192.168.255.1</code> to reflash firmware, update U-Boot, or export backups</td></tr>
+        <tr><td><strong>Preinstalled Apps</strong></td><td>iStore, Argon, Docker, AdGuardHome, OpenClash, PassWall, Nikki (mihomo), DDNS, ttyd, DiskMan</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-title">Gemtek XG2010G OpenWrt FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>Can the Gemtek XG2010G 10G PON ONT run OpenWrt without opening the case or pressing Reset?</h3><p>Yes. Wiro AutoFlash flashes mainline OpenWrt (Linux 6.18) + iStoreOS onto a stock Gemtek XG2010G over LAN4 (1GbE) in 12 automated steps (15–20 minutes) — no disassembly, no UART/TTL serial cable, and zero Reset presses. It also saves a full 512 MB flash backup automatically.</p></div><div class="faq-item"><h3>Does PON fiber authentication still work after flashing OpenWrt?</h3><p>Yes. The firmware includes the PON driver stack and a clean LuCI configuration page supporting XG-PON, GPON, and 10G-EPON modes, SN and Registration-ID authentication, and live optical TX/RX power readings. XG-PON registration and provisioning are validated on a live carrier OLT.</p></div><div class="faq-item"><h3>What is the 10GbE NAT performance and CPU usage on XG2010G?</h3><p>With Airoha AN7581 PPE hardware flow offload enabled by default, NAT forwarding reaches 8.9–9.0 Gbps downstream and up to 9.3 Gbps upstream on 10GbE (plus 2.04 Gbps line rate on 2.5GbE) with 0% CPU load across all 4 cores. RTL8261N 10GbE unplug and speed-switch lockups are also fixed.</p></div><div class="faq-item"><h3>Can any Ethernet port be used as WAN, fiber bridge, or multi-WAN?</h3><p>Yes. Every port (2×10GbE + 1×2.5GbE + 1×1GbE) can be assigned to LAN, transparent fiber bridge, WAN (PPPoE/DHCP/static), IPTV, mwan3 multi-WAN load balancing, macvlan multi-dial, or link bonding.</p></div>
+  </div>
+  <p style="margin-top:20px;"><strong>Pair with a 10G Wi-Fi 7 AP</strong>: Combine XG2010G as your fiber gateway with <a href="/en/sbe1v1k/">Spectrum SBE1V1K</a> or <a href="/en/xr1710g/">Gemtek XR1710G</a> for a complete 10GbE Wi-Fi 7 home network. See the <a href="/en/compare/">3-Model Comparison</a>.</p>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    
+        <div class="container">
+          <p><strong>Wiro Firmware Hub by Orangeyoo</strong> — Mainline OpenWrt &amp; iStoreOS ports, hardware PPE/NSS offloading, and one-click no-TTL flashing for Qualcomm IPQ9574 &amp; Airoha AN7581 10G Wi-Fi 7 routers and 10G PON ONTs.</p>
+          <p>Maintainer: <strong>Orangeyoo</strong> · QQ: <code>50848</code> · Community Group: <code>1061612207</code> · <a href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">Flashing Key Store</a> · <a href="https://github.com/orangeyoo" target="_blank" rel="noopener">GitHub @orangeyoo</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
+          <p>Disclaimer: Unofficial community OpenWrt/iStoreOS firmware ports (firmware &amp; Wiro U-Boot sources licensed under GPL). Not affiliated with Spectrum, Charter, Askey, Gemtek, Qualcomm, Airoha, or MediaTek. Flash at your own risk.</p>
+        </div>
+  </footer>
+</body>
+</html>
