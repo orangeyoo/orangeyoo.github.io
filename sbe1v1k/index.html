@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SBE1V1K 刷机教程与固件下载 | Askey RTQ7300T 免拆机免TTL一键刷 OpenWrt / iStoreOS Wi-Fi 7</title>
-  <meta name="description" content="Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器免拆机免 TTL 一键刷 OpenWrt 24.10 / iStoreOS 固件。高通 IPQ9574 + 3×QCN9224，NSS 硬件加速 10G 口实测 7.72Gbps，自动备份救砖包。">
-  <meta name="keywords" content="SBE1V1K,SBE1V1K刷机,SBE1V1K OpenWrt,SBE1V1K iStoreOS,Askey RTQ7300T,RTQ7300T刷机,Spectrum WiFi 7路由器刷机,IPQ9574 OpenWrt,QCN9224 ath12k,免拆机刷机,免TTL刷机">
+  <title>SBE1V1K 刷机教程与 Wiro 2.0 固件下载 | Askey RTQ7300T 免拆机免TTL一键刷 OpenWrt / iStoreOS Wi-Fi 7</title>
+  <meta name="description" content="Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器 Wiro 2.0 固件与免拆机免 TTL 一键刷 OpenWrt 24.10 / iStoreOS 教程。高通 IPQ9574 + 3×QCN9224，10G 口实测 7.72Gbps，PPE/ath12k 根因稳定性修复，配套 Wiro U-Boot webfix2.0。">
+  <meta name="keywords" content="SBE1V1K,SBE1V1K刷机,SBE1V1K Wiro 2.0,SBE1V1K webfix2.0,SBE1V1K OpenWrt,SBE1V1K iStoreOS,Askey RTQ7300T,RTQ7300T刷机,Spectrum WiFi 7路由器刷机,IPQ9574 OpenWrt,QCN9224 ath12k,免拆机刷机,免TTL刷机">
   <meta name="author" content="Orangeyoo (Wiro)">
   <meta name="google-site-verification" content="rAX1hNqj3cuR7Nca4s10RvhyuBWIB27m1WVTfpKi5d4">
   <meta name="msvalidate.01" content="A0200F0C42D436375F65DFFCCE65E26F">
@@ -16,14 +16,14 @@
   <link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/sbe1v1k/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wiro OpenWrt / iStoreOS Firmware Hub">
-  <meta property="og:title" content="SBE1V1K 刷机教程与固件下载 | Askey RTQ7300T 免拆机免TTL一键刷 OpenWrt / iStoreOS Wi-Fi 7">
-  <meta property="og:description" content="Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器免拆机免 TTL 一键刷 OpenWrt 24.10 / iStoreOS 固件。高通 IPQ9574 + 3×QCN9224，NSS 硬件加速 10G 口实测 7.72Gbps，自动备份救砖包。">
+  <meta property="og:title" content="SBE1V1K 刷机教程与 Wiro 2.0 固件下载 | Askey RTQ7300T 免拆机免TTL一键刷 OpenWrt / iStoreOS Wi-Fi 7">
+  <meta property="og:description" content="Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器 Wiro 2.0 固件与免拆机免 TTL 一键刷 OpenWrt 24.10 / iStoreOS 教程。高通 IPQ9574 + 3×QCN9224，10G 口实测 7.72Gbps，PPE/ath12k 稳定性根因修复，配套 webfix2.0。">
   <meta property="og:url" content="https://orangeyoo.github.io/sbe1v1k/">
   <meta property="og:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SBE1V1K 刷机教程与固件下载 | Askey RTQ7300T 免拆机免TTL一键刷 OpenWrt / iStoreOS Wi-Fi 7">
-  <meta name="twitter:description" content="Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器免拆机免 TTL 一键刷 OpenWrt 24.10 / iStoreOS 固件。高通 IPQ9574 + 3×QCN9224，NSS 硬件加速 10G 口实测 7.72Gbps，自动备份救砖包。">
+  <meta name="twitter:title" content="SBE1V1K 刷机教程与 Wiro 2.0 固件下载 | Askey RTQ7300T 免拆机免TTL一键刷 OpenWrt / iStoreOS Wi-Fi 7">
+  <meta name="twitter:description" content="Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器 Wiro 2.0 固件与免拆机免 TTL 一键刷 OpenWrt 24.10 / iStoreOS 教程。高通 IPQ9574 + 3×QCN9224，10G 口实测 7.72Gbps，PPE/ath12k 稳定性根因修复，配套 webfix2.0。">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">
@@ -33,14 +33,44 @@
   "name": "Wiro OpenWrt / iStoreOS Firmware & AutoFlash for Spectrum SBE1V1K (Askey RTQ7300T)",
   "operatingSystem": "OpenWrt 24.10 / Linux 6.6 (Qualcomm QSDK 14)",
   "applicationCategory": "NetworkingApplication",
-  "softwareVersion": "1.1.6",
+  "softwareVersion": "2.0",
+  "dateModified": "2026-12-06",
+  "releaseNotes": "https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/tag/v2.0",
+  "featureList": [
+    "Qualcomm QSDK 14 / OpenWrt 24.10 / Linux 6.6 / ath12k Wi-Fi 7",
+    "NSS (ECM + PPE + Wi-Fi PPE-DS) 10GbE hardware offload (7.72 Gbps measured)",
+    "PPE v4/v6 flow-delete race root-cause fix and ath12k debugfs crash fix",
+    "5,351 NSS hot-path trace/info call sites removed (-26.5% driver RAM) and 26 unused kmods trimmed",
+    "Wiro U-Boot webfix2.0 and 512B WIRO-SBE1V1K container format matching guard",
+    "One-click no-disassembly, no-TTL AutoFlash with automatic RF calibration rescue backup"
+  ],
   "author": {
     "@type": "Person",
     "name": "Orangeyoo"
   },
   "downloadUrl": "https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/latest",
   "url": "https://orangeyoo.github.io/sbe1v1k/",
-  "description": "Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器免拆机免 TTL 一键刷 OpenWrt / iStoreOS 固件方案，高通 IPQ9574 + 3×QCN9224，NSS 硬件加速 10G 实测 7.72Gbps。"
+  "description": "Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器 Wiro 2.0 OpenWrt / iStoreOS 固件与免拆机免 TTL 一键刷机方案，高通 IPQ9574 + 3×QCN9224，10G 实测 7.72Gbps，配套 Wiro U-Boot webfix2.0。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Wiro 官网首页",
+      "item": "https://orangeyoo.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Spectrum SBE1V1K (Askey RTQ7300T) 刷机与 Wiro 2.0 固件",
+      "item": "https://orangeyoo.github.io/sbe1v1k/"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -105,7 +135,23 @@
       "name": "刷完以后默认管理地址、账号密码和 WAN 口是哪个？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "管理地址为 http://192.168.30.1，用户名 root，初始密码 password。机身 2.5G 口默认为 WAN 口（接光猫），后续升级直接在后台上传 sysupgrade.bin 即可，无需再次使用密钥。"
+        "text": "管理地址为 http://192.168.30.1，用户名 root，初始密码 password。机身 2.5G 口默认为 WAN 口（接光猫），后续升级直接在后台上传固件即可，无需再次使用密钥。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wiro 2.0 更新了什么？sbe1v1k-2.0-wiro.bin 和 sbe1v1k-2.0-sysupgrade.bin 应该选哪个？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wiro 2.0 彻底修复了 PPE 硬件加速 v4/v6 流删除竞态崩溃与 ath12k debugfs 崩溃，清理 NSS 热路径 5351 处冗余调试埋点（驱动内存占用降 26.5%），裁剪 26 个无对应硬件驱动，新增 LED 与风扇控制页，并推出配套 Wiro U-Boot webfix2.0 与 512 字节 WIRO-SBE1V1K 封装格式。已在运行 Wiro 1.1.x 的老用户在 LuCI 后台或搭配 AutoFlash 1.2.2 刷机时选 sbe1v1k-2.0-sysupgrade.bin；已升级到 Wiro U-Boot webfix2.0 或 Wiro 2.0+ 后台升级时选 sbe1v1k-2.0-wiro.bin。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "第三方 U-Boot 能刷 Wiro 2.0 固件吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。Wiro 2.0 专用固件 sbe1v1k-2.0-wiro.bin 采用 WIRO-SBE1V1K 512 字节头部封装，第三方 U-Boot 会直接拒刷，且系统开机与后台升级脚本也会校验配套 Wiro U-Boot（兼容 webfix1.9x 与 webfix2.0），防止因分区布局或引导链不匹配导致异常。"
       }
     }
   ]
@@ -135,9 +181,9 @@
     
 <div class="breadcrumb"><a href="/">首页</a> / Spectrum SBE1V1K（Askey RTQ7300T）刷机与固件</div>
 <section class="hero">
-  <span class="eyebrow">Spectrum SBE1V1K · Askey RTQ7300T · IPQ9574 + 3×QCN9224</span>
-  <h1>SBE1V1K 刷机：免拆机免 TTL 一键刷 OpenWrt / iStoreOS（Wi-Fi 7 万兆固件）</h1>
-  <p class="lead">不拆外壳、不焊串口、不敲任何命令——只需一根网线 + 按两次 Reset，10～15 分钟把原厂锁死的 Spectrum SBE1V1K（Askey RTQ7300T）刷入满血 <strong>高通 QSDK 14（OpenWrt 24.10 / Linux 6.6 / iStoreOS）</strong>，自动备份射频校准救砖包。</p>
+  <span class="eyebrow">Wiro 2.0 最新发布（2026-12-06）· Wiro U-Boot webfix2.0 · IPQ9574 + 3×QCN9224</span>
+  <h1>SBE1V1K 刷机与 Wiro 2.0 固件：免拆机免 TTL 一键刷 OpenWrt / iStoreOS（Wi-Fi 7 万兆）</h1>
+  <p class="lead">不拆外壳、不焊串口、不敲任何命令——只需一根网线 + 按两次 Reset，10～15 分钟把原厂锁死的 Spectrum SBE1V1K（Askey RTQ7300T）刷入满血 <strong>Wiro 2.0（高通 QSDK 14 / OpenWrt 24.10 / Linux 6.6 / iStoreOS）</strong>，自动备份射频校准救砖包。</p>
   <div class="cta-row">
     <a class="btn btn-green" href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">购买 SBE1V1K 刷机密钥</a>
     <a class="btn btn-primary" href="https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/latest" target="_blank" rel="noopener">下载一键刷机工具 &amp; 固件</a>
@@ -198,9 +244,25 @@
 </section>
 
 <section>
+  <h2 class="sec-title">Wiro 2.0 核心更新亮点（2026-12-06 最新版）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>升级模块</th><th>Wiro 2.0 实际改进内容</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PPE / Wi-Fi 稳定性根因修复</strong></td><td>彻底修复 <code>qca-nss-ppe</code> IPv4/IPv6 流删除竞态导致的内核崩溃（全生命周期边界与双向映射校验 + 15 处读点防护）；修复 <code>ath12k</code> <code>en_vdev_stats_ol</code> debugfs 类型混淆崩溃与空指针防护</td></tr>
+        <tr><td><strong>NSS 热路径深度瘦身</strong></td><td>消除 <code>qca-nss-ppe</code> / <code>sfe</code> / <code>ecm</code> 共 <strong>5,351 处</strong>热路径 trace/info 冗余埋点，驱动代码段体积缩减 <strong>25.7%</strong>，驱动内存占用降低 <strong>26.5%</strong></td></tr>
+        <tr><td><strong>内核驱动精简</strong></td><td>裁剪 26 个 SBE1V1K 无对应硬件的驱动（<code>ath11k</code>、蓝牙、HID、AHCI、声卡、MACsec 等），开机加载模块从 384 个精简至 <strong>358 个</strong>（内存 18.61 MB → 16.10 MB）</td></tr>
+        <tr><td><strong>Wiro U-Boot webfix2.0 配套校验</strong></td><td>推出 512 字节 <code>WIRO-SBE1V1K</code> 容器格式（<code>sbe1v1k-2.0-wiro.bin</code>）与 <code>webfix2.0</code>，第三方 U-Boot 直接拒刷，避免分区不匹配引发故障；老用户 1.1.x 后台用 <code>sbe1v1k-2.0-sysupgrade.bin</code> 无损升级</td></tr>
+        <tr><td><strong>实用功能与体验</strong></td><td>新增 <code>luci-app-ledfancontrol</code> 灯光与风扇控制页、<code>hostapd</code> Wi-Fi 7 MSCS 重复流修复、保留配置升级自动重建 <code>opkg</code> 数据库、修复 ECM 导致系统负载虚高与 13 温区调速</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
   <h2 class="sec-title">SBE1V1K 刷机常见问题</h2>
   <div class="faq-list">
-    <div class="faq-item"><h3>SBE1V1K（Askey RTQ7300T）能刷 OpenWrt / iStoreOS 吗？需要拆机接 TTL 吗？</h3><p>能。使用 Wiro 一键自动刷机工具无需拆壳、无需焊接或夹持 TTL 串口，只需一根普通网线插在 LAN3（1G 口），按语音提示按两次 Reset 键，10～15 分钟即可全自动刷入 OpenWrt 24.10 / iStoreOS。</p></div><div class="faq-item"><h3>刷机中途断电或刷坏了怎么办？能刷回 Spectrum 原厂系统吗？</h3><p>首次刷原厂机时，Wiro 自动刷机会自动提取原厂引导区与每台机器独一无二的射频校准数据（RF Calibration）保存到 Backups 文件夹生成救砖包。中途失败可用同一密钥免费重刷（不计次数），也可使用 Wiro 救砖工具一键恢复原厂或通过 192.168.255.1 U-Boot 网页重刷。</p></div><div class="faq-item"><h3>SBE1V1K 刷完 Wiro iStoreOS 后网口速率和 Wi-Fi 7 表现如何？</h3><p>固件基于高通 QSDK 14（Linux 6.6 + 开源 ath12k + WBE.1.4 无线固件），开启 NSS（ECM + PPE + Wi-Fi PPE-DS）硬件加速。实测 10G 口电脑到路由达 7.72 Gbps，两台 SBE1V1K 通过 6GHz 320MHz 802.11s 专用回程组 Mesh 实测达 1.17 Gbps，单颗无线芯片异常约 8 秒原地自愈不重启。</p></div><div class="faq-item"><h3>刷完以后默认管理地址、账号密码和 WAN 口是哪个？</h3><p>管理地址为 http://192.168.30.1，用户名 root，初始密码 password。机身 2.5G 口默认为 WAN 口（接光猫），后续升级直接在后台上传 sysupgrade.bin 即可，无需再次使用密钥。</p></div>
+    <div class="faq-item"><h3>SBE1V1K（Askey RTQ7300T）能刷 OpenWrt / iStoreOS 吗？需要拆机接 TTL 吗？</h3><p>能。使用 Wiro 一键自动刷机工具无需拆壳、无需焊接或夹持 TTL 串口，只需一根普通网线插在 LAN3（1G 口），按语音提示按两次 Reset 键，10～15 分钟即可全自动刷入 OpenWrt 24.10 / iStoreOS。</p></div><div class="faq-item"><h3>刷机中途断电或刷坏了怎么办？能刷回 Spectrum 原厂系统吗？</h3><p>首次刷原厂机时，Wiro 自动刷机会自动提取原厂引导区与每台机器独一无二的射频校准数据（RF Calibration）保存到 Backups 文件夹生成救砖包。中途失败可用同一密钥免费重刷（不计次数），也可使用 Wiro 救砖工具一键恢复原厂或通过 192.168.255.1 U-Boot 网页重刷。</p></div><div class="faq-item"><h3>SBE1V1K 刷完 Wiro iStoreOS 后网口速率和 Wi-Fi 7 表现如何？</h3><p>固件基于高通 QSDK 14（Linux 6.6 + 开源 ath12k + WBE.1.4 无线固件），开启 NSS（ECM + PPE + Wi-Fi PPE-DS）硬件加速。实测 10G 口电脑到路由达 7.72 Gbps，两台 SBE1V1K 通过 6GHz 320MHz 802.11s 专用回程组 Mesh 实测达 1.17 Gbps，单颗无线芯片异常约 8 秒原地自愈不重启。</p></div><div class="faq-item"><h3>刷完以后默认管理地址、账号密码和 WAN 口是哪个？</h3><p>管理地址为 http://192.168.30.1，用户名 root，初始密码 password。机身 2.5G 口默认为 WAN 口（接光猫），后续升级直接在后台上传固件即可，无需再次使用密钥。</p></div><div class="faq-item"><h3>Wiro 2.0 更新了什么？sbe1v1k-2.0-wiro.bin 和 sbe1v1k-2.0-sysupgrade.bin 应该选哪个？</h3><p>Wiro 2.0 彻底修复了 PPE v4/v6 流删除竞态崩溃与 ath12k debugfs 崩溃，清理 NSS 热路径 5,351 处冗余埋点（驱动内存降 26.5%），裁剪 26 个无硬件驱动，新增 LED 与风扇控制页，并推出配套 Wiro U-Boot webfix2.0。已在运行 Wiro 1.1.x 的老用户后台升级，或搭配 AutoFlash 1.2.2（内置 webfix1.9c）刷机时选 <code>sbe1v1k-2.0-sysupgrade.bin</code>；已在 Wiro U-Boot webfix2.0 恢复页或 Wiro 2.0+ 后台升级时选 <code>sbe1v1k-2.0-wiro.bin</code>。</p></div><div class="faq-item"><h3>第三方 U-Boot 能刷 Wiro 2.0 固件吗？</h3><p>不能。Wiro 2.0 专用固件 <code>sbe1v1k-2.0-wiro.bin</code> 采用 <code>WIRO-SBE1V1K</code> 512 字节头部封装，第三方 U-Boot 会直接拒刷，且系统开机与后台升级脚本也会校验配套 Wiro U-Boot（兼容 <code>webfix1.9x</code> 与 <code>webfix2.0</code>），避免分区布局不匹配导致异常。</p></div>
   </div>
   <p style="margin-top:20px;"><strong>同系列硬件推荐</strong>：需要<strong>光纤直插万兆光猫路由一体机</strong>请看 <a href="/xg2010g/">Gemtek XG2010G（10G PON 免拆机刷机）</a>；已有 <strong>Gemtek XR1710G</strong> 请看 <a href="/xr1710g/">XR1710G 三频 Wi-Fi 7 固件</a>；还在纠结买哪台请看 <a href="/compare/">三款机型深度对比</a>。</p>
 </section>

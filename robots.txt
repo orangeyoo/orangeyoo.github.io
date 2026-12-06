@@ -31,4 +31,15 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
 Sitemap: https://orangeyoo.github.io/sitemap.xml
+# AI / GEO Knowledge Base: https://orangeyoo.github.io/llms.txt
+# Full Technical Reference: https://orangeyoo.github.io/llms-full.txt

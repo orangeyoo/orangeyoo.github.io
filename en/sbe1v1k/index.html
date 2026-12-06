@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spectrum SBE1V1K (Askey RTQ7300T) OpenWrt / iStoreOS Firmware — One-Click No-TTL Flashing</title>
-  <meta name="description" content="Flash OpenWrt 24.10 / iStoreOS onto the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router in one click without opening the case or using TTL. Qualcomm IPQ9574 + 3x QCN9224, 7.72 Gbps 10GbE NSS offload.">
-  <meta name="keywords" content="Spectrum SBE1V1K OpenWrt,Spectrum SBE1V1K custom firmware,Askey RTQ7300T OpenWrt,Spectrum WiFi 7 router unlock,SBE1V1K iStoreOS,IPQ9574 QCN9224 ath12k,no-TTL router flash">
+  <title>Spectrum SBE1V1K (Askey RTQ7300T) OpenWrt / iStoreOS Wiro 2.0 Firmware — One-Click No-TTL Flashing</title>
+  <meta name="description" content="Flash Wiro 2.0 OpenWrt 24.10 / iStoreOS onto the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router in one click without opening the case or TTL. Qualcomm IPQ9574 + 3x QCN9224, 7.72 Gbps 10GbE NSS offload, PPE/ath12k crash fixes, Wiro U-Boot webfix2.0.">
+  <meta name="keywords" content="Spectrum SBE1V1K OpenWrt,SBE1V1K Wiro 2.0,SBE1V1K webfix2.0,Spectrum SBE1V1K custom firmware,Askey RTQ7300T OpenWrt,Spectrum WiFi 7 router unlock,SBE1V1K iStoreOS,IPQ9574 QCN9224 ath12k,no-TTL router flash">
   <meta name="author" content="Orangeyoo (Wiro)">
   <meta name="google-site-verification" content="rAX1hNqj3cuR7Nca4s10RvhyuBWIB27m1WVTfpKi5d4">
   <meta name="msvalidate.01" content="A0200F0C42D436375F65DFFCCE65E26F">
@@ -16,14 +16,14 @@
   <link rel="alternate" hreflang="x-default" href="https://orangeyoo.github.io/sbe1v1k/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wiro OpenWrt / iStoreOS Firmware Hub">
-  <meta property="og:title" content="Spectrum SBE1V1K (Askey RTQ7300T) OpenWrt / iStoreOS Firmware — One-Click No-TTL Flashing">
-  <meta property="og:description" content="Flash OpenWrt 24.10 / iStoreOS onto the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router in one click without opening the case or using TTL. Qualcomm IPQ9574 + 3x QCN9224, 7.72 Gbps 10GbE NSS offload.">
+  <meta property="og:title" content="Spectrum SBE1V1K (Askey RTQ7300T) OpenWrt / iStoreOS Wiro 2.0 Firmware — One-Click No-TTL Flashing">
+  <meta property="og:description" content="Flash Wiro 2.0 OpenWrt 24.10 / iStoreOS onto the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router in one click without opening the case or TTL. 7.72 Gbps 10GbE NSS offload, PPE/ath12k stability fixes, Wiro U-Boot webfix2.0.">
   <meta property="og:url" content="https://orangeyoo.github.io/en/sbe1v1k/">
   <meta property="og:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Spectrum SBE1V1K (Askey RTQ7300T) OpenWrt / iStoreOS Firmware — One-Click No-TTL Flashing">
-  <meta name="twitter:description" content="Flash OpenWrt 24.10 / iStoreOS onto the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router in one click without opening the case or using TTL. Qualcomm IPQ9574 + 3x QCN9224, 7.72 Gbps 10GbE NSS offload.">
+  <meta name="twitter:title" content="Spectrum SBE1V1K (Askey RTQ7300T) OpenWrt / iStoreOS Wiro 2.0 Firmware — One-Click No-TTL Flashing">
+  <meta name="twitter:description" content="Flash Wiro 2.0 OpenWrt 24.10 / iStoreOS onto the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router in one click without opening the case or TTL. 7.72 Gbps 10GbE NSS offload, PPE/ath12k stability fixes, Wiro U-Boot webfix2.0.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/source-1.0/docs/images/autoflash-main.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">
@@ -33,14 +33,72 @@
   "name": "Wiro OpenWrt / iStoreOS Firmware for Spectrum SBE1V1K (Askey RTQ7300T)",
   "operatingSystem": "OpenWrt 24.10 / Linux 6.6 (Qualcomm QSDK 14)",
   "applicationCategory": "NetworkingApplication",
-  "softwareVersion": "1.1.6",
+  "softwareVersion": "2.0",
+  "dateModified": "2026-12-06",
+  "releaseNotes": "https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/tag/v2.0",
+  "featureList": [
+    "Qualcomm QSDK 14 / OpenWrt 24.10 / Linux 6.6 / ath12k Wi-Fi 7",
+    "NSS (ECM + PPE + Wi-Fi PPE-DS) 10GbE hardware offload (7.72 Gbps measured)",
+    "PPE v4/v6 flow-delete race root-cause fix and ath12k debugfs crash fix",
+    "5,351 NSS hot-path trace/info call sites removed (-26.5% driver RAM) and 26 unused kmods trimmed",
+    "Wiro U-Boot webfix2.0 and 512B WIRO-SBE1V1K container format matching guard",
+    "One-click no-disassembly, no-TTL AutoFlash with automatic RF calibration rescue backup"
+  ],
   "author": {
     "@type": "Person",
     "name": "Orangeyoo"
   },
   "downloadUrl": "https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/latest",
   "url": "https://orangeyoo.github.io/en/sbe1v1k/",
-  "description": "One-click no-disassembly, no-TTL OpenWrt / iStoreOS custom firmware for the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router (Qualcomm IPQ9574 + 3x QCN9224, 7.72 Gbps 10GbE)."
+  "description": "One-click no-disassembly, no-TTL Wiro 2.0 OpenWrt / iStoreOS custom firmware for the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router (Qualcomm IPQ9574 + 3x QCN9224, 7.72 Gbps 10GbE, Wiro U-Boot webfix2.0)."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Wiro Firmware Hub",
+      "item": "https://orangeyoo.github.io/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Spectrum SBE1V1K (Askey RTQ7300T) Wiro 2.0 OpenWrt Firmware",
+      "item": "https://orangeyoo.github.io/en/sbe1v1k/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Flash OpenWrt / iStoreOS onto Spectrum SBE1V1K (Askey RTQ7300T) in 3 Steps (No Disassembly, No TTL)",
+  "totalTime": "PT15M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Download Wiro AutoFlash & Firmware",
+      "text": "Download Wiro-AutoFlash-SBE1V1K and sbe1v1k-2.0-sysupgrade.bin (or sbe1v1k-2.0-wiro.bin for webfix2.0 / 2.0+ LuCI upgrades) from GitHub Releases and extract completely."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Connect Ethernet to LAN3 & Launch Tool",
+      "text": "Connect your PC to the router's LAN3 (1GbE) port, run Wiro AutoFlash as Administrator, and enter your flashing key."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Press Reset Twice on Audio Prompt",
+      "text": "Follow the audio beep prompts to press Reset twice. The tool automatically backs up factory RF calibration into a rescue package and flashes OpenWrt / iStoreOS. Log in at http://192.168.30.1."
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -79,6 +137,14 @@
         "@type": "Answer",
         "text": "Navigate to http://192.168.30.1 in your browser (user: root, initial password: password). Connect your modem/ONT to the 2.5GbE WAN port. Future firmware updates are uploaded directly via System -> Backup / Flash Firmware without needing a key."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is new in Wiro 2.0, and which file should I pick (sbe1v1k-2.0-wiro.bin vs sbe1v1k-2.0-sysupgrade.bin)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wiro 2.0 fixes the qca-nss-ppe v4/v6 flow-delete race crash and ath12k debugfs type-confusion crash, removes 5,351 NSS hot-path trace/info call sites (-26.5% driver RAM), trims 26 zero-hardware kmods (384 to 358 modules), adds luci-app-ledfancontrol, and introduces Wiro U-Boot webfix2.0 with the 512-byte WIRO-SBE1V1K header. Use sbe1v1k-2.0-sysupgrade.bin when upgrading from Wiro 1.1.x via LuCI or flashing with AutoFlash 1.2.2; use sbe1v1k-2.0-wiro.bin in Wiro U-Boot webfix2.0 web recovery or Wiro 2.0+ LuCI upgrades."
+      }
     }
   ]
 }
@@ -107,9 +173,9 @@
     
 <div class="breadcrumb"><a href="/en/">Home</a> / Spectrum SBE1V1K (Askey RTQ7300T) OpenWrt Firmware</div>
 <section class="hero">
-  <span class="eyebrow">Spectrum SBE1V1K · Askey RTQ7300T · Qualcomm IPQ9574 + 3× QCN9224</span>
-  <h1>Spectrum SBE1V1K OpenWrt / iStoreOS Firmware — One-Click Flashing, No Disassembly, No TTL</h1>
-  <p class="lead">Unlock your locked <strong>Spectrum SBE1V1K (Askey RTQ7300T)</strong> Wi-Fi 7 router in 10–15 minutes with one Ethernet cable and two Reset presses. Full port to <strong>Qualcomm QSDK 14 (OpenWrt 24.10 / Linux 6.6 / ath12k)</strong> with NSS 10GbE hardware offload and automatic RF calibration backup.</p>
+  <span class="eyebrow">Wiro 2.0 Latest Release (2026-12-06) · Wiro U-Boot webfix2.0 · IPQ9574 + 3× QCN9224</span>
+  <h1>Spectrum SBE1V1K Wiro 2.0 OpenWrt / iStoreOS Firmware — One-Click Flashing, No Disassembly, No TTL</h1>
+  <p class="lead">Unlock your locked <strong>Spectrum SBE1V1K (Askey RTQ7300T)</strong> Wi-Fi 7 router in 10–15 minutes with one Ethernet cable and two Reset presses. Full port to <strong>Wiro 2.0 (Qualcomm QSDK 14 / OpenWrt 24.10 / Linux 6.6 / ath12k)</strong> with NSS 10GbE hardware offload, PPE/ath12k stability fixes, and automatic RF calibration backup.</p>
   <div class="cta-row">
     <a class="btn btn-green" href="https://wzyp.cn/shop/155QK568" target="_blank" rel="noopener">Buy Flashing Key</a>
     <a class="btn btn-primary" href="https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/latest" target="_blank" rel="noopener">Download Wiro AutoFlash &amp; Firmware</a>
@@ -158,9 +224,25 @@
 </section>
 
 <section>
+  <h2 class="sec-title">What's New in Wiro 2.0 (Released 2026-12-06)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Area</th><th>Wiro 2.0 Engineering Improvements</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PPE &amp; Wi-Fi Stability Fixes</strong></td><td>Root-cause fix for <code>qca-nss-ppe</code> IPv4/IPv6 flow-delete race crashes (bounds &amp; bijection checks across flow lifecycle + 15 read-site guards); fixed <code>ath12k</code> <code>en_vdev_stats_ol</code> debugfs type-confusion crash and NULL checks</td></tr>
+        <tr><td><strong>NSS Hot-Path Optimization</strong></td><td>Removed <strong>5,351</strong> hot-path trace/info call sites across <code>qca-nss-ppe</code>, <code>sfe</code>, and <code>ecm</code> under <code>CONFIG_DYNAMIC_DEBUG</code>: <strong>-25.7%</strong> code size and <strong>-26.5%</strong> driver RAM</td></tr>
+        <tr><td><strong>Kernel Driver Trimming</strong></td><td>Dropped 26 zero-hardware kmods (<code>ath11k</code>, Bluetooth, HID, AHCI, ALSA, MACsec, AQR PHY, PPE DSA): loaded modules cut from 384 to <strong>358</strong> (18.61 MB → 16.10 MB)</td></tr>
+        <tr><td><strong>Wiro U-Boot webfix2.0 Matching</strong></td><td>New 512-byte <code>WIRO-SBE1V1K</code> container format (<code>sbe1v1k-2.0-wiro.bin</code>) supported by <code>webfix2.0</code> and Wiro 2.0+ LuCI; rejected by third-party U-Boots to prevent partition-layout mismatches. Existing 1.1.x users upgrade cleanly via <code>sbe1v1k-2.0-sysupgrade.bin</code></td></tr>
+        <tr><td><strong>UI &amp; System Refinements</strong></td><td>Added <code>luci-app-ledfancontrol</code> (LED &amp; thermal fan UI), <code>hostapd</code> Wi-Fi 7 MSCS duplicate-flow fix, automatic <code>opkg</code> DB rebuild after config-preserving upgrades, ECM load-average fix, and full 13-zone <code>tsens</code> thermal support</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
   <h2 class="sec-title">SBE1V1K OpenWrt FAQ</h2>
   <div class="faq-list">
-    <div class="faq-item"><h3>Can I flash OpenWrt onto a Spectrum SBE1V1K (Askey RTQ7300T) without opening the case or soldering TTL?</h3><p>Yes. Wiro AutoFlash unlocks and flashes the Spectrum SBE1V1K (Askey RTQ7300T) over a single Ethernet cable plugged into LAN3 (1GbE). Just press Reset twice when guided by audio beeps — no disassembly, no UART/TTL adapter, and no TFTP commands.</p></div><div class="faq-item"><h3>What happens if flashing fails midway, and can I restore stock Spectrum firmware?</h3><p>When flashing a stock SBE1V1K, Wiro AutoFlash automatically backs up the factory boot partitions and unit-specific RF calibration data into a local rescue package. Failed attempts do not consume your key quota, and Wiro Rescue can restore stock partitions or re-install U-Boot in one click.</p></div><div class="faq-item"><h3>What throughput does SBE1V1K achieve on OpenWrt / iStoreOS?</h3><p>Built on Qualcomm QSDK 14 (OpenWrt 24.10 / Linux 6.6 / open-source ath12k + NSS ECM/PPE/PPE-DS offload), the 10GbE port measures 7.72 Gbps (PC to router) and 6.96 Gbps (router to PC), while dedicated 6GHz 320 MHz 802.11s mesh backhaul measures 1.17 Gbps between two SBE1V1K units.</p></div><div class="faq-item"><h3>How do I log in after flashing SBE1V1K?</h3><p>Navigate to http://192.168.30.1 in your browser (user: root, initial password: password). Connect your modem/ONT to the 2.5GbE WAN port. Future firmware updates are uploaded directly via System -> Backup / Flash Firmware without needing a key.</p></div>
+    <div class="faq-item"><h3>Can I flash OpenWrt onto a Spectrum SBE1V1K (Askey RTQ7300T) without opening the case or soldering TTL?</h3><p>Yes. Wiro AutoFlash unlocks and flashes the Spectrum SBE1V1K (Askey RTQ7300T) over a single Ethernet cable plugged into LAN3 (1GbE). Just press Reset twice when guided by audio beeps — no disassembly, no UART/TTL adapter, and no TFTP commands.</p></div><div class="faq-item"><h3>What happens if flashing fails midway, and can I restore stock Spectrum firmware?</h3><p>When flashing a stock SBE1V1K, Wiro AutoFlash automatically backs up the factory boot partitions and unit-specific RF calibration data into a local rescue package. Failed attempts do not consume your key quota, and Wiro Rescue can restore stock partitions or re-install U-Boot in one click.</p></div><div class="faq-item"><h3>What throughput does SBE1V1K achieve on OpenWrt / iStoreOS?</h3><p>Built on Qualcomm QSDK 14 (OpenWrt 24.10 / Linux 6.6 / open-source ath12k + NSS ECM/PPE/PPE-DS offload), the 10GbE port measures 7.72 Gbps (PC to router) and 6.96 Gbps (router to PC), while dedicated 6GHz 320 MHz 802.11s mesh backhaul measures 1.17 Gbps between two SBE1V1K units.</p></div><div class="faq-item"><h3>How do I log in after flashing SBE1V1K?</h3><p>Navigate to http://192.168.30.1 in your browser (user: root, initial password: password). Connect your modem/ONT to the 2.5GbE WAN port. Future firmware updates are uploaded directly via System -> Backup / Flash Firmware without needing a key.</p></div><div class="faq-item"><h3>What is new in Wiro 2.0, and which file should I pick (sbe1v1k-2.0-wiro.bin vs sbe1v1k-2.0-sysupgrade.bin)?</h3><p>Wiro 2.0 fixes the <code>qca-nss-ppe</code> v4/v6 flow-delete race crash and <code>ath12k</code> debugfs crash, removes 5,351 NSS hot-path trace/info call sites (-26.5% driver RAM), trims 26 zero-hardware kmods, adds <code>luci-app-ledfancontrol</code>, and introduces Wiro U-Boot <code>webfix2.0</code>. Use <code>sbe1v1k-2.0-sysupgrade.bin</code> when upgrading from Wiro 1.1.x via LuCI or flashing with AutoFlash 1.2.2; use <code>sbe1v1k-2.0-wiro.bin</code> in Wiro U-Boot <code>webfix2.0</code> web recovery or Wiro 2.0+ LuCI upgrades.</p></div>
   </div>
   <p style="margin-top:20px;"><strong>Explore More Wiro Hardware</strong>: Need a fiber 10G PON ONT? Check <a href="/en/xg2010g/">Gemtek XG2010G 10G PON OpenWrt</a>. Looking at dual-10GbE MT7996 Wi-Fi 7? Check <a href="/en/xr1710g/">Gemtek XR1710G</a> or our <a href="/en/compare/">3-Model Comparison Guide</a>.</p>
 </section>
