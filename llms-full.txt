@@ -38,7 +38,7 @@
   - Fixed `ath12k` `en_vdev_stats_ol` debugfs type-confusion crash and hardened debugfs NULL checks across all 3 QCN9224 radios.
   - Eliminated 5,351 hot-path trace/info call sites under `CONFIG_DYNAMIC_DEBUG` across `qca-nss-ppe`, `sfe`, and `ecm` (-25.7% `.text`, -26.5% driver RAM).
   - Trimmed 26 zero-hardware kernel drivers (`ath11k`, Bluetooth, HID, AHCI, ALSA, MACsec, AQR PHY, PPE DSA): 384 -> 358 loaded kmods (18.61 MB -> 16.10 MB).
-  - Paired with **Wiro U-Boot `webfix2.0`** (`wiro-uboot-webfix2.0-sbe1v1k-chainloader.itb`) and 512-byte `WIRO-SBE1V1K` container format (`sbe1v1k-2.01-sysupgrade.bin`, rejected by third-party U-Boots; existing Wiro 1.1.x users & AutoFlash 1.2.2 use `sbe1v1k-2.01-sysupgrade.bin`).
+  - Paired with **Wiro U-Boot `webfix2.0`** (`wiro-uboot-webfix2.0-sbe1v1k-chainloader.itb`) and 512-byte `WIRO-SBE1V1K` container format (`sbe1v1k-2.01-wiro.bin`, rejected by third-party U-Boots; existing Wiro 1.1.x users & AutoFlash 1.2.2 use `sbe1v1k-2.01-wiro.bin`).
   - Release URL: https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/tag/v2.01
 - **Measured Performance (2026-11-17, iperf3 3.22)**:
   - 10GbE PC -> Router: 7.72 Gbps (4 streams) / 4.70 Gbps (1 stream)
