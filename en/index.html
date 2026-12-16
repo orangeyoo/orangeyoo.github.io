@@ -94,7 +94,7 @@
       "name": "How do SBE1V1K, XG2010G, and XR1710G compare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SBE1V1K is a Qualcomm IPQ9574 + 3×QCN9224 tri-band Wi-Fi 7 router (320 MHz 6GHz, 7.72 Gbps 10G port, one-click no-TTL flash). XG2010G is an Airoha AN7581 10G PON fiber ONT + wired 10G router (dual 10GbE + 2.5GbE + 1GbE, 9.0 Gbps PPE offload, one-click no-TTL flash). XR1710G is an Airoha AN7581 + MediaTek MT7996 tri-band Wi-Fi 7 dual-10GbE router (free v2.02 community release; up to 9.835 Gbps PPE forwarding in v2.1)."
+        "text": "SBE1V1K is a Qualcomm IPQ9574 + 3×QCN9224 tri-band Wi-Fi 7 router (320 MHz 6GHz, 7.72 Gbps 10G port, one-click no-TTL flash). XG2010G is an Airoha AN7581 10G PON fiber ONT + wired 10G router (dual 10GbE + 2.5GbE + 1GbE, 9.0 Gbps PPE offload, one-click no-TTL flash). XR1710G is an Airoha AN7581 + MediaTek MT7996 tri-band Wi-Fi 7 dual-10GbE router (free v2.03 community release; up to 9.835 Gbps PPE forwarding in v2.1)."
       }
     },
     {
@@ -145,7 +145,7 @@
     <ul>
       <li><strong>Unlocking a Spectrum SBE1V1K / Askey RTQ7300T Wi-Fi 7 router?</strong> Go to <a href="/en/sbe1v1k/"><strong>SBE1V1K One-Click OpenWrt</strong></a>: Qualcomm IPQ9574 + 3× QCN9224 (6GHz EHT320), flashes in 10–15 min over one Ethernet cable with zero soldering/TTL, measured <strong>7.72 Gbps</strong> on 10GbE.</li>
       <li><strong>Replacing your ISP fiber box or overheating SFP+ PON stick with an all-in-one 10G OpenWrt router?</strong> Go to <a href="/en/xg2010g/"><strong>Gemtek XG2010G 10G PON ONT</strong></a>: Airoha AN7581, XG-PON/GPON + 2×10GbE + 2.5GbE + 1GbE, zero-Reset one-click flashing, measured <strong>9.0 Gbps NAT at 0% CPU</strong>.</li>
-      <li><strong>Running a Gemtek XR1710G for tri-band Wi-Fi 7 + dual 10GbE + dedicated 6GHz mesh?</strong> Go to <a href="/en/xr1710g/"><strong>Gemtek XR1710G Firmware</strong></a>: AN7581 + MediaTek MT7996, free GPL v2.02 release, and up to <strong>9.835 Gbps (~1% CPU)</strong> PPE forwarding in v2.1.</li>
+      <li><strong>Running a Gemtek XR1710G for tri-band Wi-Fi 7 + dual 10GbE + dedicated 6GHz mesh?</strong> Go to <a href="/en/xr1710g/"><strong>Gemtek XR1710G Firmware</strong></a>: AN7581 + MediaTek MT7996, free GPL v2.03 release, and up to <strong>9.835 Gbps (~1% CPU)</strong> PPE forwarding in v2.1.</li>
     </ul>
   </div>
 </section>
@@ -156,12 +156,12 @@
     <article class="card">
       <div>
         <div class="tag-row">
-          <span class="tag hot">Wiro 2.02 · No-TTL One-Click</span>
+          <span class="tag hot">Wiro 2.03 · No-TTL One-Click</span>
           <span class="tag">Tri-Band Wi-Fi 7 (320 MHz)</span>
           <span class="tag">Qualcomm IPQ9574</span>
         </div>
         <h3><a href="/en/sbe1v1k/">Spectrum SBE1V1K (Askey RTQ7300T)</a></h3>
-        <p>Enterprise-grade <strong>Qualcomm IPQ9574 + 3× QCN9224</strong> running <strong>Wiro 2.02 (QSDK 14 / OpenWrt 24.10 / Linux 6.6 / ath12k)</strong> with <strong>Wiro U-Boot webfix2.0</strong>, PPE/ath12k stability fixes, and 26.5% leaner NSS driver RAM.</p>
+        <p>Enterprise-grade <strong>Qualcomm IPQ9574 + 3× QCN9224</strong> running <strong>Wiro 2.03 (QSDK 14 / OpenWrt 24.10 / Linux 6.6 / ath12k)</strong> with <strong>Wiro U-Boot webfix2.0</strong>, PPE/ath12k stability fixes, and 26.5% leaner NSS driver RAM.</p>
         <ul>
           <li><strong>Flashing</strong>: One Ethernet cable + press Reset twice on audio beep (10–15 min); auto-saves RF calibration rescue backup</li>
           <li><strong>Measured Speed</strong>: <strong>7.72 Gbps</strong> on 10GbE · <strong>1.17 Gbps</strong> over 6GHz 320 MHz 802.11s mesh</li>
@@ -207,7 +207,7 @@
         <ul>
           <li><strong>Mesh Backhaul</strong>: Dedicated 6GHz 802.11s wireless backhaul + seamless 802.11k/v/r roaming across 2.4G/5G</li>
           <li><strong>Measured Speed</strong>: Up to <strong>9.835 Gbps</strong> multi-stream TCP at <strong>~1% CPU</strong> via SOE/PPE offload (v2.1 bench)</li>
-          <li><strong>Availability</strong>: Free public GPL v2.02 build &amp; source tree; ongoing v2.1+ maintenance group</li>
+          <li><strong>Availability</strong>: Free public GPL v2.03 build &amp; source tree; ongoing v2.1+ maintenance group</li>
         </ul>
       </div>
       <div class="cta-row">
@@ -281,7 +281,7 @@
 <section>
   <h2 class="sec-title">Frequently Asked Questions</h2>
   <div class="faq-list">
-    <div class="faq-item"><h3>Can the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router run OpenWrt without opening the case?</h3><p>Yes. With Wiro AutoFlash, you can flash OpenWrt 24.10 / iStoreOS (Qualcomm QSDK 14, Linux 6.6, open-source ath12k) onto a stock Spectrum SBE1V1K (Askey RTQ7300T) in 10–15 minutes using a single Ethernet cable and two Reset button presses — no disassembly, no soldering, and no USB-TTL serial adapter required. It automatically backs up factory boot partitions and unique RF calibration data.</p></div><div class="faq-item"><h3>What is the best 10G PON ONT that runs mainline OpenWrt / iStoreOS with hardware NAT offload?</h3><p>The Gemtek XG2010G (Airoha AN7581 / EN7581) runs Wiro mainline OpenWrt (Linux 6.18) + iStoreOS with PPE hardware flow offload delivering 9.0 Gbps NAT throughput at 0% CPU usage across two 10GbE ports, one 2.5GbE port, one 1GbE port, and a live-OLT-validated XG-PON optical interface. Wiro AutoFlash installs it in one click with zero disassembly and zero Reset presses.</p></div><div class="faq-item"><h3>How do SBE1V1K, XG2010G, and XR1710G compare?</h3><p>SBE1V1K is a Qualcomm IPQ9574 + 3×QCN9224 tri-band Wi-Fi 7 router (320 MHz 6GHz, 7.72 Gbps 10G port, one-click no-TTL flash). XG2010G is an Airoha AN7581 10G PON fiber ONT + wired 10G router (dual 10GbE + 2.5GbE + 1GbE, 9.0 Gbps PPE offload, one-click no-TTL flash). XR1710G is an Airoha AN7581 + MediaTek MT7996 tri-band Wi-Fi 7 dual-10GbE router (free v2.02 community release; up to 9.835 Gbps PPE forwarding in v2.1).</p></div><div class="faq-item"><h3>Can I unbrick or revert back to stock firmware?</h3><p>Yes. Wiro AutoFlash automatically generates a per-device rescue backup (including factory bootloader, device identity, and RF calibration data) before writing custom firmware, and Wiro Rescue or the built-in HTTP U-Boot web recovery console (192.168.255.1) can restore your unit cleanly.</p></div>
+    <div class="faq-item"><h3>Can the Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 router run OpenWrt without opening the case?</h3><p>Yes. With Wiro AutoFlash, you can flash OpenWrt 24.10 / iStoreOS (Qualcomm QSDK 14, Linux 6.6, open-source ath12k) onto a stock Spectrum SBE1V1K (Askey RTQ7300T) in 10–15 minutes using a single Ethernet cable and two Reset button presses — no disassembly, no soldering, and no USB-TTL serial adapter required. It automatically backs up factory boot partitions and unique RF calibration data.</p></div><div class="faq-item"><h3>What is the best 10G PON ONT that runs mainline OpenWrt / iStoreOS with hardware NAT offload?</h3><p>The Gemtek XG2010G (Airoha AN7581 / EN7581) runs Wiro mainline OpenWrt (Linux 6.18) + iStoreOS with PPE hardware flow offload delivering 9.0 Gbps NAT throughput at 0% CPU usage across two 10GbE ports, one 2.5GbE port, one 1GbE port, and a live-OLT-validated XG-PON optical interface. Wiro AutoFlash installs it in one click with zero disassembly and zero Reset presses.</p></div><div class="faq-item"><h3>How do SBE1V1K, XG2010G, and XR1710G compare?</h3><p>SBE1V1K is a Qualcomm IPQ9574 + 3×QCN9224 tri-band Wi-Fi 7 router (320 MHz 6GHz, 7.72 Gbps 10G port, one-click no-TTL flash). XG2010G is an Airoha AN7581 10G PON fiber ONT + wired 10G router (dual 10GbE + 2.5GbE + 1GbE, 9.0 Gbps PPE offload, one-click no-TTL flash). XR1710G is an Airoha AN7581 + MediaTek MT7996 tri-band Wi-Fi 7 dual-10GbE router (free v2.03 community release; up to 9.835 Gbps PPE forwarding in v2.1).</p></div><div class="faq-item"><h3>Can I unbrick or revert back to stock firmware?</h3><p>Yes. Wiro AutoFlash automatically generates a per-device rescue backup (including factory bootloader, device identity, and RF calibration data) before writing custom firmware, and Wiro Rescue or the built-in HTTP U-Boot web recovery console (192.168.255.1) can restore your unit cleanly.</p></div>
   </div>
   <p class="kw-cloud">Keywords: Spectrum SBE1V1K OpenWrt · Spectrum Wi-Fi 7 router custom firmware · Askey RTQ7300T unlock · Gemtek XG2010G OpenWrt · 10G PON ONT firmware · Gemtek XR1710G iStoreOS · Qualcomm IPQ9574 QCN9224 ath12k · Airoha AN7581 EN7581 PPE offload · no-TTL one-click router flashing</p>
 </section>
