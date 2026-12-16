@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SBE1V1K 刷机教程与 Wiro 2.03 固件下载 | Askey RTQ7300T 免拆机免TTL一键刷 OpenWrt / iStoreOS Wi-Fi 7</title>
-  <meta name="description" content="Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器 Wiro 2.03 固件与免拆机免 TTL 一键刷 OpenWrt 24.10 / iStoreOS 教程。高通 IPQ9574 + 3×QCN9224，10G 口实测 7.72Gbps，PPE/ath12k 根因稳定性修复，配套 Wiro U-Boot webfix2.0。">
-  <meta name="keywords" content="SBE1V1K,SBE1V1K刷机,SBE1V1K Wiro 2.0,SBE1V1K webfix2.0,SBE1V1K OpenWrt,SBE1V1K iStoreOS,Askey RTQ7300T,RTQ7300T刷机,Spectrum WiFi 7路由器刷机,IPQ9574 OpenWrt,QCN9224 ath12k,免拆机刷机,免TTL刷机">
+  <meta name="description" content="Spectrum SBE1V1K (Askey RTQ7300T) Wi-Fi 7 路由器 Wiro 2.03 固件与免拆机免 TTL 一键刷 OpenWrt 24.10 / iStoreOS 教程。高通 IPQ9574 + 3×QCN9224，10G 口实测 7.72Gbps，新增 eMMC 健康度、6GHz Mesh 一键向导、802.11k/v/r 漫游与 4 万条 OUI 全屋设备管理，修复 Wi-Fi 7 AirPrint 打印丢包。">
+  <meta name="keywords" content="SBE1V1K,SBE1V1K刷机,SBE1V1K Wiro 2.03,SBE1V1K webfix2.0,SBE1V1K OpenWrt,SBE1V1K iStoreOS,SBE1V1K eMMC健康度,SBE1V1K 6GHz Mesh,SBE1V1K 802.11r漫游,SBE1V1K AirPrint打印,Askey RTQ7300T,RTQ7300T刷机,IPQ9574 OpenWrt,QCN9224 ath12k,免拆机刷机,免TTL刷机">
   <meta name="author" content="Orangeyoo (Wiro)">
   <meta name="google-site-verification" content="rAX1hNqj3cuR7Nca4s10RvhyuBWIB27m1WVTfpKi5d4">
   <meta name="msvalidate.01" content="A0200F0C42D436375F65DFFCCE65E26F">
@@ -33,16 +33,16 @@
   "name": "Wiro OpenWrt / iStoreOS Firmware & AutoFlash for Spectrum SBE1V1K (Askey RTQ7300T)",
   "operatingSystem": "OpenWrt 24.10 / Linux 6.6 (Qualcomm QSDK 14)",
   "applicationCategory": "NetworkingApplication",
-  "softwareVersion": "2.01",
-  "dateModified": "2026-12-06",
+  "softwareVersion": "2.03",
+  "dateModified": "2026-12-16",
   "releaseNotes": "https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/tag/v2.03",
   "featureList": [
-    "Qualcomm QSDK 14 / OpenWrt 24.10 / Linux 6.6 / ath12k Wi-Fi 7",
+    "Qualcomm QSDK 14 / OpenWrt 24.10 / Linux 6.6 / ath12k Wi-Fi 7 (full GPL source)",
     "NSS (ECM + PPE + Wi-Fi PPE-DS) 10GbE hardware offload (7.72 Gbps measured)",
-    "PPE v4/v6 flow-delete race root-cause fix and ath12k debugfs crash fix",
-    "5,351 NSS hot-path trace/info call sites removed (-26.5% driver RAM) and 26 unused kmods trimmed",
-    "Wiro U-Boot webfix2.0 and 512B WIRO-SBE1V1K container format matching guard",
-    "One-click no-disassembly, no-TTL AutoFlash with automatic RF calibration rescue backup"
+    "Wi-Fi 7 EHT20/40/80/160/320 802.3 HW-encrypted M2U fix for ARP, mDNS, AirPrint/Mopria",
+    "Argon-native eMMC SMART health monitor, 6GHz 320MHz Mesh wizard, and 802.11k/v/r roaming with 2.4G IoT protection",
+    "Client Manager with 40,465-entry offline IEEE OUI Chinese brand DB and LAN Mesh cross-node hostname/IP/alias sync",
+    "Unified single image sbe1v1k-2.03-wiro.bin paired with Wiro U-Boot webfix2.0 and one-click no-TTL AutoFlash 2.0"
   ],
   "author": {
     "@type": "Person",

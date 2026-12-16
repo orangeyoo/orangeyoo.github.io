@@ -4,9 +4,9 @@
 
 ## Product Lineup & Quick Facts
 
-- [Spectrum SBE1V1K / Askey RTQ7300T Wi-Fi 7 Router](https://orangeyoo.github.io/sbe1v1k/): Qualcomm IPQ9574 + 3x QCN9224 tri-band Wi-Fi 7 (2.4G EHT40 / 5G EHT160 / 6G EHT320), 10GbE LAN + 2.5GbE WAN. Latest **Wiro 2.03** (2026-12-06) on Qualcomm QSDK 14 (OpenWrt 24.10 / Linux 6.6 / ath12k) with NSS (ECM + PPE + Wi-Fi PPE-DS) hardware offload, root-cause PPE v4/v6 flow-delete & ath12k debugfs crash fixes, 5,351 NSS hot-path trace/info call sites removed (-26.5% driver RAM), 26 zero-hardware kmods trimmed (384 -> 358), `luci-app-ledfancontrol`, and paired **Wiro U-Boot webfix2.0** (`WIRO-SBE1V1K` 512B header format). Measured 7.72 Gbps on 10GbE and 1.17 Gbps on 6GHz 320MHz 802.11s mesh. Supports **Wiro AutoFlash** one-click flashing over Ethernet (no disassembly, no TTL, 2 Reset presses, 10-15 min, automatic RF calibration rescue backup).
+- [Spectrum SBE1V1K / Askey RTQ7300T Wi-Fi 7 Router](https://orangeyoo.github.io/sbe1v1k/): Qualcomm IPQ9574 (42,240 DMIPS) + 3x QCN9224 tri-band Wi-Fi 7 (2.4G HE20 / 5G EHT160 / 6G EHT320), 2GB DDR4 + 8GB eMMC, 10GbE LAN + 2.5GbE WAN. Latest **Wiro 2.03** (2026-12-16, full GPL source on `source-1.0` & `uboot-2.0`) on Qualcomm QSDK 14 (OpenWrt 24.10 / Linux 6.6 / ath12k) with NSS (ECM + PPE + Wi-Fi PPE-DS) hardware offload, Wi-Fi 7 EHT20/40/80/160/320 802.3 M2U multicast/broadcast & AirPrint/Mopria fix (v2.02), 2.5G WAN LED polarity fix (v2.01), Argon-native **eMMC SMART health monitor**, **6GHz 320MHz Mesh wizard**, **802.11k/v/r roaming config (with 2.4G IoT protection)**, **Client Manager with 40,465-entry offline IEEE OUI brand DB & LAN Mesh hostname/IP/alias sync**, `luci-app-ledfancontrol`, and unified single image `sbe1v1k-2.03-wiro.bin` paired with **Wiro U-Boot webfix2.0**. Measured 7.72 Gbps on 10GbE and 1.17 Gbps on 6GHz 320MHz 802.11s mesh. Supports **Wiro AutoFlash 2.0** one-click flashing over Ethernet (no disassembly, no TTL, 2 Reset presses, 10-15 min, automatic RF calibration rescue backup).
 - [Gemtek XG2010G 10G PON ONT & Router](https://orangeyoo.github.io/xg2010g/): Airoha AN7581 (EN7581) quad-core ARM64 10G PON fiber gateway with PON optical port (XG-PON / GPON / 10G-EPON) + 2x 10GbE (RTL8261N) + 1x 2.5GbE + 1x 1GbE. Ported to mainline OpenWrt (Linux 6.18) + iStoreOS. Measured 9.0 Gbps NAT throughput at 0% CPU load via PPE flow offload; XG-PON authenticated on live carrier OLT. Supports **Wiro AutoFlash** hands-free flashing (no disassembly, no TTL, zero Reset presses, 15-20 min, automatic 512MB full-flash backup).
-- [Gemtek XR1710G Tri-Band Wi-Fi 7 Router](https://orangeyoo.github.io/xr1710g/): Airoha AN7581 + MediaTek MT7996 tri-band Wi-Fi 7 router with dual 10GbE ports. Runs OpenWrt 24.10 line (Linux 6.18.53) + iStoreOS with dedicated 6GHz 802.11s mesh backhaul, Docker, and SOE/PPE offload (v2.03 free public GPL release; up to 9.835 Gbps TCP at ~1% CPU in v2.1).
+- [Gemtek XR1710G Tri-Band Wi-Fi 7 Router](https://orangeyoo.github.io/xr1710g/): Airoha AN7581 + MediaTek MT7996 tri-band Wi-Fi 7 router with dual 10GbE ports. Runs OpenWrt 24.10 line (Linux 6.18.53) + iStoreOS with dedicated 6GHz 802.11s mesh backhaul, Docker, and SOE/PPE offload (v2.02 free public GPL release; up to 9.835 Gbps TCP at ~1% CPU in v2.1).
 - [3-Model Buying & Comparison Guide (ZH)](https://orangeyoo.github.io/compare/) | [Comparison Guide (EN)](https://orangeyoo.github.io/en/compare/)
 
 ## GitHub Repositories & Downloads
@@ -32,13 +32,12 @@
 
 ### 1. Spectrum SBE1V1K (OEM: Askey RTQ7300T) — Wi-Fi 7 Router
 - **Hardware**: Qualcomm IPQ9574 SoC + 3x Qualcomm QCN9224 radios; 1x 10GbE LAN, 1x 2.5GbE WAN, 1GbE LAN ports (LAN3 used for Wiro AutoFlash & U-Boot web recovery); PWM temperature-controlled fan.
-- **Software Stack**: Latest **Wiro 2.03** (2026-12-06) on Qualcomm QSDK 14, OpenWrt 24.10, Linux 6.6, open-source `ath12k` driver, WBE.1.4 WLAN firmware, `luci-app-ledfancontrol`, iStoreOS app store, OpenClash, PassWall (Xray / sing-box), Docker, AdBlock, WireGuard, OpenVPN.
-- **Wiro 2.03 Stability, Optimization & Bootloader Matching**:
-  - Root-cause fix in `qca-nss-ppe` for IPv4/IPv6 flow-delete race crashes (bounds & bijection checks, immediate `pcf->hnode` unlink, 15 read-site guards, 4 diagnostic counters).
-  - Fixed `ath12k` `en_vdev_stats_ol` debugfs type-confusion crash and hardened debugfs NULL checks across all 3 QCN9224 radios.
-  - Eliminated 5,351 hot-path trace/info call sites under `CONFIG_DYNAMIC_DEBUG` across `qca-nss-ppe`, `sfe`, and `ecm` (-25.7% `.text`, -26.5% driver RAM).
-  - Trimmed 26 zero-hardware kernel drivers (`ath11k`, Bluetooth, HID, AHCI, ALSA, MACsec, AQR PHY, PPE DSA): 384 -> 358 loaded kmods (18.61 MB -> 16.10 MB).
-  - Paired with **Wiro U-Boot `webfix2.0`** (`wiro-uboot-webfix2.0-sbe1v1k-chainloader.itb`) and 512-byte `WIRO-SBE1V1K` container format (`sbe1v1k-2.03-wiro.bin`, rejected by third-party U-Boots; existing Wiro 1.1.x users & AutoFlash 1.2.2 use `sbe1v1k-2.03-wiro.bin`).
+- **Software Stack**: Latest **Wiro 2.03** (2026-12-16) on Qualcomm QSDK 14, OpenWrt 24.10, Linux 6.6, open-source `ath12k` driver, WBE.1.4 WLAN firmware, Argon-native Wiro UI suite (eMMC health, 6GHz Mesh wizard, 802.11k/v/r roaming, Client Manager with 40,465-entry offline IEEE OUI DB), `luci-app-ledfancontrol`, iStoreOS app store, OpenClash, PassWall (Xray / sing-box), Docker, AdBlock, WireGuard, OpenVPN.
+- **Wiro 2.03 / 2.02 / 2.01 / 2.0 Highlights**:
+  - **v2.03 (2026-12-16)**: Added 4 Argon-native LuCI management pages — `System -> eMMC Health` (native sysfs SMART wear/EOL & RAM logd wear-protection), `Network -> 6GHz Mesh Wizard` (one-click Main/Node/Standalone, auto DHCP disable & 2.4G/5G channel staggering), `Network -> Wi-Fi Roaming Config` (Balanced 802.11k+v / Fast 802.11k+v+r / Off + default 2.4G IoT protection), and `Network -> Client Manager` with 40,465-entry offline IEEE OUI Chinese brand DB, persistent Chinese aliases (`/etc/config/wiro_devices` kept across sysupgrade), and LAN-only Mesh cross-node hostname/IP/alias sync (`/www/cgi-bin/wiro-mesh-sync` + QuickStart `listDevices` enrichment).
+  - **v2.02 (2026-12-14)**: Fixed Wi-Fi 7 EHT20/40/80/160/320 downstream broadcast/multicast drop (ARP, mDNS, AirPrint/Mopria printing, SSDP, IPv6 ND) via 802.3 hardware-encrypted M2U in `mac80211`, preserving PPE-DS hardware offload. Published full GPL firmware source (`source-1.0`) and U-Boot `webfix2.0` source (`uboot-2.0`).
+  - **v2.01 (2026-12-06)**: Fixed 2.5G WAN (QCA8081) LED staying lit when unplugged via active-low DT polarity wiring in `of_phy_led()`.
+  - **v2.0 Core**: Root-cause `qca-nss-ppe` IPv4/IPv6 flow-delete race fix, `ath12k` debugfs crash fix, 5,351 NSS hot-path trace sites removed (-26.5% driver RAM), 26 unused kmods trimmed, and unified single firmware image **`sbe1v1k-2.03-wiro.bin`** (512B `WIRO-SBE1V1K` header) paired with **Wiro U-Boot `webfix2.0`** and **Wiro AutoFlash / Rescue 2.0**.
   - Release URL: https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7/releases/tag/v2.03
 - **Measured Performance (2026-11-17, iperf3 3.22)**:
   - 10GbE PC -> Router: 7.72 Gbps (4 streams) / 4.70 Gbps (1 stream)
@@ -63,7 +62,7 @@
 - **Hardware**: Airoha AN7581 (EN7581) SoC + MediaTek MT7996 tri-band Wi-Fi 7; Dual 10GbE ports + 1GbE LAN ports.
 - **Software Stack**: OpenWrt 24.10 line, Linux 6.18.53, UBI 2.0 layout, mt76 + MT7996 NPU stack, SOE/PPE hardware flow offload, Full Cone NAT, `xr1710g-role` & `xr1710g-mesh-diag` utilities, iStore, Docker, OpenClash, PassWall, Nikki.
 - **Measured Performance**:
-  - v2.03: Free public GPL release (with source branch `source-2.0` and optional Wiro U-Boot v2.1).
+  - v2.02: Free public GPL release (with source branch `source-2.0` and optional Wiro U-Boot v2.1).
   - v2.1 Bench (2026-10-24): 8-stream TCP LAN->WAN 9.835 Gbps (1.04% CPU), WAN->LAN 9.620 Gbps (1.25% CPU), single-TCP 8GiB file transfer up to 577.6 MB/s.
 - **Default Credentials**: `http://192.168.50.1`, user `root`, password `password`. U-Boot web recovery: `http://192.168.255.1`.
 
